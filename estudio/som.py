@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Mixagem: python3 estudio/som.py <nome> -> .trabalho/<nome>/mix.wav
+Música: {faixa: 'coelho', ini?: segundo da gravação} toca uma gravação de estudio/trilhas (sem ini, a mesma faixa continua de onde parou); {tema: 'festa'} toca um tema sintetizado.
 Lê .trabalho/<nome>/info.json (efeitos e trechos de música marcados em cenas.js) e as vozes de tempo.py. A música abaixa sozinha quando alguém fala."""
 import json, sys, os, glob, re, subprocess, zlib, numpy as np, soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{R}/estudio')
-import musicas, sons
+import musicas, sons, trilhas
 from musicas import SR, filtro
 def segue(x, sobe, desce, passo=48):
     """envelope com ataque e soltura (s), calculado a 1 kHz"""
@@ -24,7 +25,10 @@ def main(nome):
     for f in sorted(glob.glob(f'{P}/voz_*.wav')): x = sf.read(f, dtype='float32')[0][:N]; V[:len(x)] += voz(x).astype(np.float32)
     env = np.clip(segue(V, .03, .30) / 10 ** (-24 / 20), 0, 1)
     M = np.zeros((N, 2), np.float32); L = I['musica']
-    with ThreadPoolExecutor(4) as ex: Y = list(ex.map(lambda m: musicas.tema(m['tema'], m['ate'] - m['de'], m.get('sem', semente), m.get('tom', tom0)), L))
+    pos = {}
+    for m in L:  # gravação repetida continua de onde parou
+        if 'faixa' in m: m['ini'] = m.get('ini', pos.get(m['faixa'], 0)); pos[m['faixa']] = m['ini'] + m['ate'] - m['de']
+    with ThreadPoolExecutor(4) as ex: Y = list(ex.map(lambda m: trilhas.faixa(m['faixa'], m['ate'] - m['de'] + 1.4, m['ini']) if 'faixa' in m else musicas.tema(m['tema'], m['ate'] - m['de'], m.get('sem', semente), m.get('tom', tom0)), L))
     for m, y in zip(L, Y):
         n = int((m['ate'] - m['de']) * SR); y = y * (10 ** (-27 / 20) / forca(y[:n])) * m.get('vol', 1); a = int(m['de'] * SR); k = int(m.get('entra', .012) * SR); y[:k] *= np.linspace(0, 1, k)[:, None]; fim = m.get('fim', 'some')
         if fim == 'freio': d = int(.42 * SR); u = np.arange(d) / d; pos = n + np.cumsum(1 - u); pos = np.minimum(pos, len(y) - 2); c = np.stack([np.interp(pos, np.arange(len(y)), y[:, i]) for i in (0, 1)], 1) * (1 - u ** 2)[:, None]; y = np.concatenate([y[:n], c])

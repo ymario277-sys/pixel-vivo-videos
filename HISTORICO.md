@@ -1,10 +1,10 @@
 # O que já saiu (para não repetir)
 
-| Data | Hora | Episódio | Ideia em uma frase | Lugar | Elenco | Formato e virada |
-|---|---|---|---|---|---|---|
-| 29/12/2026 | 19h | Só uma olhadinha | Entrou na loja só para olhar e virou funcionário | loja | cliente, vendedor | comédia; saiu com crachá, escala e férias |
-| 30/12/2026 | 12h | Barrado em 2027 | 2027 tem porteiro, e ele revista a mala de quem quer entrar | rua com portão, festa | você, porteiro, fatura | narrador "você"; o desenho de criança abre o portão, a fatura do cartão entrou escondida |
-| 30/12/2026 | 19h | O prato a mais | Todo dia 31 a vó servia um velhinho que batia na porta: era o ano velho | casa da vó, rua | neto, vó, anos velhos | emoção; o pote de feijão que a vó mandou guardar |
+| Data | Hora | Episódio | Ideia em uma frase | Lugar | Elenco | Formato e virada | Trilha |
+|---|---|---|---|---|---|---|---|
+| 29/12/2026 | 19h | Só uma olhadinha | Entrou na loja só para olhar e virou funcionário | loja | cliente, vendedor | comédia; saiu com crachá, escala e férias | temas do estúdio |
+| 30/12/2026 | 12h | Barrado em 2027 | 2027 tem porteiro, e ele revista a mala de quem quer entrar | rua com portão, festa | você, porteiro, fatura | narrador "você"; o desenho de criança abre o portão, a fatura do cartão entrou escondida | temas do estúdio |
+| 30/12/2026 | 19h | O prato a mais | Todo dia 31 a vó servia um velhinho que batia na porta: era o ano velho | casa da vó, rua | neto, vó, anos velhos | emoção; o pote de feijão que a vó mandou guardar | temas do estúdio |
 
 ## Ideias na gaveta (só usar se combinarem com a trend do dia)
 

@@ -33,7 +33,7 @@ topo(T('e a visita') + .25, .7, 'PÁ!', {cor: '#ff3b4a', y: 420, tam: 330, gira:
 plano(T('perdeu') - .02, ({u, t}) => { noite(); semCad(); ator(vo, S({x: .3, z: 1.6, ry: 4, ...A('cintura')}, vivo(t)), 'orgulhoso', mudo); camera([.3, 1.7, 6.2 - u * .3], [.3, 1.85, 1.6], 37, {raio: 4, ys: 1.6}); }, [[.02, 'ting', .5]]);
 topo(F.total - 1.5, 1.6, ['SEGUE', 'PRA MAIS!'], {cor: ['#ffffff', '#ffd21f'], y: 330, tam: 150, gira: -4});
 
-// ===== música (temas em musicas.py; ela abaixa sozinha nas falas) e capa =====
-F.musica = [{tema: 'suspense', de: 0, ate: T('é a segunda') - .15, fim: 'corta'}, {tema: 'malandra', de: T('é a segunda') - .15, ate: F.total, fim: 'longo'}];
+// ===== música (gravações de verdade: python3 estudio/trilhas.py mostra a lista; ela abaixa sozinha nas falas) e capa =====
+F.musica = [{faixa: 'luzes', de: 0, ate: T('é a segunda') - .15, fim: 'corta'}, {faixa: 'malandro', de: T('é a segunda') - .15, ate: F.total, fim: 'longo'}];
 F.capa = {t: 0, textos: [{txt: ['VISITA ÀS', '3 DA MANHÃ'], cor: ['#ffffff', '#ffd21f'], y: 500, tam: 200, gira: -4}], monta: () => { noite(); semCad(); ator(vo, {x: .3, z: 1.2, ry: 6, bE: [20, 40, 0, 40]}, 'bravo', {calado: 1, semPisca: 1}); alcancaL(vo, 'D', [-.62, 2.1, .5], -30); naMao(vo, 'D', chin, [.02, .30, .04], [-30, 0, 8], 1.1); camera([.3, 1.7, 8.0], [.3, 2.3, 1.2], 37, {mao: 0}); }};
 export const quadro = F.quadro, info = F.info();

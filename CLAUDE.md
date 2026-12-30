@@ -6,7 +6,9 @@ Canal de novelinhas 3D curtas em português do Brasil. **Tudo é feito por códi
 
 - **2 vídeos por dia: 12h e 19h, horário de Brasília.** Cada execução da rotina faz **um** vídeo.
 - **Instagram é automático**: você mesmo revisa e agenda. **TikTok só sai depois do "sim" da pessoa para aquele vídeo específico.** Nunca marque consentimento ou prévia do TikTok sem esse sim.
-- **1 minuto ou mais** (mire em 65 a 85 s), vertical 1080x1920, 3D, cores vivas, **uma voz por personagem**.
+- **1 minuto ou mais** (mire em **62 a 72 s**: quanto mais gente chega ao fim, mais a rede entrega), vertical 1080x1920, 3D, cores vivas, **uma voz por personagem**.
+- **Trilha sonora: só música de verdade em domínio público**, da pasta `estudio/trilhas` (seção 5).
+- **O TikTok tem legenda e hashtags próprias** (seção 7). As do Instagram ficam no padrão atual: a pessoa gosta delas assim.
 - Personagens de bloquinho no estilo do nosso elenco, histórias no modelo "novelinha de IA": drama + momentos engraçados + virada. Inspirar nunca é copiar: a história é sempre nova.
 - **Sempre usar a trend do momento.** Fora isso, liberdade total: episódio único ou Ep 1/2/3.
 - Depois que o vídeo sair nas duas redes: mandar o MP4 com **título e hashtags para o YouTube**.
@@ -30,7 +32,7 @@ A rotina acorda **a mesma conversa** duas vezes por dia: às 21h17 (vídeo das 1
 
 0. **Antes de criar**: em `posts_list`, veja se os posts anteriores saíram e se o horário que você vai preencher está mesmo vazio. Horário já ocupado: não crie outro. Post que falhou: conserte primeiro.
 
-1. **Assunto** (10 min no máximo): leia `HISTORICO.md` (não repetir tema, cenário, virada nem formato dos últimos 8), veja os últimos posts e números no Zernio se der, e pesquise em uma leva só de 3 ou 4 buscas o que está em alta hoje no Brasil (memes, datas, novelas, assuntos do cotidiano, tendências de novelinha de IA). Escolha o que a maioria das pessoas vive em casa.
+1. **Assunto** (10 min no máximo): leia `HISTORICO.md` (não repetir tema, cenário, virada nem formato dos últimos 8), veja os últimos posts e números no Zernio (`analytics_get_analytics`; no TikTok, quantos ficam depois de 2 s e de 6 s) e pesquise em uma leva só de 3 ou 4 buscas o que está em alta hoje no Brasil (memes, datas, novelas, assuntos do cotidiano, tendências de novelinha de IA). Escolha o que a maioria das pessoas vive em casa.
 2. **Roteiro**: `episodios/<nome>/falas.json` (nome curto, sem espaço nem acento). Receita na seção 3.
 3. **Vozes** → `.trabalho/voz/<nome>_<quem>.mp3|wav` (seção 4) e depois `python3 estudio/tempo.py <nome>`, que imprime cada palavra com o instante.
 4. **Cenas**: copie `episodios/_modelo/cenas.js` e escreva tudo de uma vez (seção 5). Veja também `episodios/barrado` e `episodios/prato`, os dois completos.
@@ -47,10 +49,14 @@ Vá em frente sem esperar resposta. Rode juntas as partes que não dependem uma 
 
 ## 3. Receita de história (o que os vídeos que estouram têm em comum)
 
-- **0 a 2,5 s**: a primeira frase já traz a regra absurda ou o conflito ("Deu meia-noite e todo mundo entrou em 2027. Menos você."). Texto-pergunta na tela já no quadro 0, rosto grande, algo se mexendo.
+- **Gancho: a pessoa decide em 2 segundos, e a maioria vai embora antes de 6.** Escreva o começo por último e capriche nele mais do que em todo o resto:
+  - **quadro 0**: a imagem mais estranha da história, já em movimento (nunca a preparação dela), rosto enorme, texto de até 5 palavras;
+  - **0 s**: a primeira frase começa sem silêncio, tem até 9 palavras e já traz a regra absurda ou o conflito ("Deu meia-noite e todo mundo entrou em 2027. Menos você.");
+  - **1,5 s**: corte com som forte; **3 s**: segunda surpresa; **5 a 6 s**: uma promessa em aberto ("e eu só descobri quem era no fim");
+  - nada de apresentar personagem, mostrar o lugar ou explicar antes dos 8 s.
 - **Regra mágica clara** + 3 ou 4 exemplos rápidos e engraçados + protagonista com alguém da família ou amigo + **perda que aperta o coração** + solução que nasce de um detalhe plantado no começo + **virada irônica no fim**, que faz querer rever.
 - Uma surpresa a cada 10 ou 15 s. Nada de meio parado. Frases curtas de gente falando, com detalhe brasileiro (vó, boleto, chinelo, grupo da família, busão).
-- **190 a 240 palavras** no total, 2 a 5 vozes, 55 a 75 planos (média de 1,1 a 1,4 s).
+- **165 a 205 palavras** no total, 2 a 5 vozes, 48 a 65 planos (média de 1,1 a 1,4 s). Corte toda frase que não faz rir, chorar ou querer saber o que vem.
 - Fim: piada final + texto "SEGUE PRA MAIS!" (só texto, nada de pedir demais). Na legenda, **uma pergunta fácil de responder**.
 - Episódio com continuação só quando houver gancho de verdade; diga "parte 1" na tela e na legenda.
 - O que flopa: abertura lenta, meio enrolado, clickbait que não entrega, estereótipo, sexualização, final previsível, história parecida com a de ontem. O YouTube não paga vídeo de molde repetido: **varie gênero** (comédia, mistério, fantasia, emoção, suspense bobo), **lugar, elenco, música, formato** (narrador, diálogo, programa de TV, tribunal, diário, "e se...").
@@ -97,7 +103,11 @@ topo(T('palavra'), .9, ['LINHA 1', 'LINHA 2'], {cor: ['#ffffff', '#ffd21f'], y: 
 - **Lugares** (`import * as L from '/estudio/lugares.js'`): `sala quarto escritorio escola mercado hospital academia palco({txt}) onibus elevador praia nuvens({txt})` e **`comodo({parede, estampa, barra, piso, cPiso, janelas: [{x, y, L, A, cort}], porta: {x, c}, dia, fora, w, d, h})`** para inventar qualquer outro (estampa: bolinhas listras losango estrelas tijolos; piso: madeira xadrez azulejo carpete; fora: cidade mar campo; `null` tira janela, porta ou estampa). De `cenarios.js`: `casaVo rua({dia, portao: false}) festa banheiro`. `dia: 0` deixa noite. Cada um devolve as partes (`r.sofa`, `r.porta.abre(k)`, `r.telas`...). Crie `lugar.padrao = () => {...}` para pôr tudo no lugar no começo de cada quadro.
 - **Objetos**: `objetos.js` (mala celular papel cadeira mesa prato panela chinelo pote relogio porta quadro taca balao rojao geladeira fogao banheira frasco colher sofa lustre calendario letras3d Fatura) e `coisas.js` (cama criado abajur armario tapete tv rack poltrona planta espelho mesaTrab monitor notebook cadeiraRod lousa carteira globo livro bebedouro prateleira balcao caixaReg carrinho sacola caixaPapelao presente nota maco moeda boleto carro lixeira coqueiro guardaSol cadeiraPraia microfone trofeu bolo coroa placaMao envelope xicara coxinha pizza maca soro batimento esteira halteres mochila). Tela ou papel com desenho: `troca(obj, (g, w, h) => {...})`, `placa(...)`, `escreve(...)`. Faltou algo? Monte com `bloco`, `malha`, `cil`, `esf` e, se servir para outros episódios, guarde em `coisas.js`.
 - **Efeitos** (`efeitos.js`): confete, confeteChao, fogos, po (some em pó dourado), fumaca, brilho, feixe, varal; em `F`: `reflexo`, `clarao`, `sobre` (desenho por cima), `visual({vinheta, desfoque, cinza, sat})`. Câmera: `{treme, soco, raio, ys, rola, desf}`.
-- **Música** (`F.musica = [{tema, de, ate, fim: 'some'|'corta'|'longo'|'freio'}]`): festa conga suspense vazio piano tensao malandra casa misterio saudade funk samba romance correria novela heroi fofo nada. Troque de tema na virada e deixe um respiro antes da emoção.
+- **Música** (`F.musica = [{faixa, de, ate, ini?, vol?, entra?, fim: 'some'|'corta'|'longo'|'freio'}]`): use **sempre `faixa`**, uma gravação real de `estudio/trilhas` (domínio público, licença em `estudio/trilhas/LEIA.md`). `python3 estudio/trilhas.py` mostra o clima de cada uma e o segundo em que ela cresce.
+  - Comédia: pulinho bananas quintal tardinha apressado travessura malandro golpe. Correria: galinha confusao bora. Festa: boogie charanga neon. Mistério e tensão: luzes detetive castelo estranho encanto espera vilao. Emoção: solidao despedida declaracao ternura esperanca descoberta progresso. Romance e fofura: carinho paquera charme coelho arcoiris encontro. Épico e sonho: heroi sonho. Outras: robo sanfona.
+  - `ini` = segundo da gravação em que o trecho começa (na virada, use o ponto em que ela cresce). Sem `ini`, a mesma faixa continua de onde parou.
+  - **3 a 5 faixas por vídeo**: troque na virada, deixe um respiro sem música antes da emoção e não repita a faixa principal dos últimos 4 episódios (coluna Trilha do `HISTORICO.md`).
+  - Música nova só entra com domínio público ou CC0 comprovado: `python3 estudio/trilhas.py nova ...`. Os temas sintetizados (`tema: 'festa'` etc., em `musicas.py`) são só reserva.
 - **Sons**: bum estalos fiu pof grito ei nao aplauso virada corneta vum passos pulo boing escorrega freada tum grave tremor tapa chinelada tapinha abraco quebra carimbo clic cai chacoalho prato cadeira toc toctoc porta pote chuva bolha engole papel teclas notif pop erro caixa camera desliga relogio ting magia badalada sonho glamour portal desmancha susto revela tensao tensao2 tuba sax piano corda puxa crianca choroi fungada beijo latido vento grilo balao som (lista completa: `estudio/sons.py`).
 - **Capa**: `F.capa = {t, textos: [{txt, cor, y, tam, gira}], monta: () => {...}}`: um rosto forte, um objeto, 2 a 4 palavras gigantes.
 
@@ -116,11 +126,17 @@ Erros que já aconteceram: parede ou lustre na frente da câmera; teto estourado
    - Antes de criar, confira em `posts_list` se **já não existe** um post nosso para aquele dia e horário. Um horário, um post.
 3. **TikTok, só depois do sim**: mesmo vídeo, `platforms: [{platform: "tiktok", accountId}]`, `tiktok_settings: {privacyLevel: "PUBLIC_TO_EVERYONE", allowComment: true, allowDuet: true, allowStitch: true, videoMadeWithAi: true, videoCoverImageUrl: <capa>, contentPreviewConfirmed: true, expressConsentGiven: true}` (e `commercialContentType: "brand_organic"` se falar do curso). Se o sim vier antes do horário, agende para o mesmo horário do Instagram; se vier depois, publique na hora (entre 23h e 7h, deixe para as 12h).
 
-**Legenda**: 1 frase de gancho com emoji, 1 pergunta, linha das vozes, **3 a 5 hashtags** (o Instagram aceita no máximo 5) específicas do assunto + `#novelinha #animacao3d`. YouTube: título de até 70 letras com a curiosidade, 1 linha de descrição e 3 a 5 hashtags com `#shorts`.
+**Legenda do Instagram**: 1 frase de gancho com emoji, 1 pergunta, linha das vozes, **3 a 5 hashtags** (o Instagram aceita no máximo 5) específicas do assunto + `#novelinha #animacao3d`.
+
+**Legenda do TikTok (outra, nunca cópia da do Instagram)**: 1 frase curta de gancho com as palavras que alguém digitaria na busca (vó, ano novo, boleto), 1 pergunta fácil, **5 hashtags** (o aplicativo só conta 5) e, quando precisar, a linha das vozes no fim. As 5: `#novelinha #novelinhastiktok` + 1 grande que combine (comédia `#humor`; emoção `#historiasemocionantes`; briga ou segredo `#drama` ou `#novelas`) + 2 do assunto ou da data (`#vovo #anonovo`). Nada de `#fyp` nem `#viral`. Uma vez por semana, confira numa busca o que está em alta no Brasil.
+
+Conta nova do TikTok entrega pouco no começo. Se depois de uns 6 vídeos ela seguir quase parada, sugira à pessoa testar um vídeo postado pelo próprio aplicativo. Dá para pôr por cima uma música da biblioteca do TikTok (`musicSoundInfo: {musicSoundId: <clip.id>, musicSoundVolume}` com `videoOriginalSoundVolume: 100`, senão as vozes somem), mas ela não abaixa na hora da fala: só se a pessoa pedir.
+
+**YouTube**: título de até 70 letras com a curiosidade, 1 linha de descrição e 3 a 5 hashtags com `#shorts`.
 
 ## 8. Avisos para a pessoa
 
-1. **Quando terminar de agendar**: mandar o MP4 com `SendUserFile` já nessa hora (a máquina pode ser trocada antes de o post sair, e o endereço de mídia do Zernio não abre daqui) e um recado curto: título, horário do Instagram, título + hashtags do YouTube e a pergunta "Posso postar este também no TikTok?". Se outros vídeos ainda esperam o sim do TikTok, liste todos na mesma pergunta. Entre 22h e 8h, sem notificação no celular.
+1. **Quando terminar de agendar**: mandar o MP4 com `SendUserFile` já nessa hora (a máquina pode ser trocada antes de o post sair, e o endereço de mídia do Zernio não abre daqui) e um recado curto: título, horário do Instagram, título + hashtags do YouTube, a legenda pronta do TikTok e a pergunta "Posso postar este também no TikTok?" (o sim vale para o vídeo com aquela legenda). Se outros vídeos ainda esperam o sim do TikTok, liste todos na mesma pergunta. Entre 22h e 8h, sem notificação no celular.
 2. **Uns 7 minutos depois do horário** (agende um lembrete para esta mesma sessão com `send_later`): conferir com `posts_get_post`, avisar que saiu no Instagram com o link (use também `PushNotification`) e, se ainda não houve resposta, perguntar de novo do TikTok. Se falhou, dizer o motivo e corrigir.
    - O TikTok costuma ficar em `uploading` de 3 a 15 minutos (a documentação do Zernio fala em até 48 h). É normal: **não poste de novo**, só confira mais tarde. Quando o TikTok daquele vídeo já estiver confirmado, marque o lembrete para uns 16 minutos depois do horário e mande os dois links de uma vez.
 3. **Depois do sim**: publicar no TikTok, conferir e, com as duas redes no ar, mandar os links, o título + hashtags do YouTube e o MP4 de novo (se a máquina foi trocada, dizer que é o arquivo já enviado nesta conversa).

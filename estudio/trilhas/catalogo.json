@@ -1,0 +1,418 @@
+{
+ "apressado": {
+  "titulo": "Busybody",
+  "autor": "Bryan Teoh",
+  "clima": "gente atarefada, metais cômicos",
+  "dur": 82.0,
+  "cresce": [
+   67.9
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "arcoiris": {
+  "titulo": "Connecting Rainbows",
+  "autor": "Kevin MacLeod",
+  "clima": "fofo e mágico, harpa e ukulele",
+  "dur": 82.0,
+  "cresce": [
+   14.0,
+   22.1,
+   35.9,
+   42.4
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ },
+ "bananas": {
+  "titulo": "Going Bananas",
+  "autor": "Bryan Teoh",
+  "clima": "comédia acelerada, feliz, jeito de videogame",
+  "dur": 82.0,
+  "cresce": [
+   5.8
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "boogie": {
+  "titulo": "Downtown Boogie",
+  "autor": "Bryan Teoh",
+  "clima": "festa animada, boogie",
+  "dur": 82.0,
+  "cresce": [
+   8.0,
+   17.8
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "bora": {
+  "titulo": "Gotta Keep On Movin",
+  "autor": "Bryan Teoh",
+  "clima": "ação leve com percussão, começa baixinho",
+  "dur": 82.0,
+  "cresce": [
+   33.8
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "carinho": {
+  "titulo": "Hold Me, Love Me",
+  "autor": "Bryan Teoh",
+  "clima": "carinho, romance doce",
+  "dur": 82.0,
+  "cresce": [
+   74.4
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "castelo": {
+  "titulo": "Night in the Castle",
+  "autor": "Kevin MacLeod",
+  "clima": "mistério elegante, clarinete e piano",
+  "dur": 82.0,
+  "cresce": [
+   8.4,
+   25.6,
+   44.0,
+   68.4
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ },
+ "charanga": {
+  "titulo": "Drunken Party",
+  "autor": "Kevin MacLeod",
+  "clima": "festa desengonçada de metais e trombone",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "Cobbled together from Band-in-a-Box styles. Dedicated to the Public Domain Feb 2017."
+ },
+ "charme": {
+  "titulo": "Lucky Break",
+  "autor": "Bryan Teoh",
+  "clima": "charme, sax de jazz",
+  "dur": 82.0,
+  "cresce": [
+   48.0
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "Composed, recorded, and dedicated to the Public Domain 2020.  Nicklas Waroff on sax."
+ },
+ "coelho": {
+  "titulo": "My Giant Bunny Friend",
+  "autor": "Bryan Teoh",
+  "clima": "fofo, infantil, bichinho",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "confusao": {
+  "titulo": "Bar Brawl",
+  "autor": "Bryan Teoh",
+  "clima": "briga boba e bagunça, cordas rápidas",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "declaracao": {
+  "titulo": "I Guess What I'm Trying to Say",
+  "autor": "Bryan Teoh",
+  "clima": "conversa sincera, balada",
+  "dur": 82.0,
+  "cresce": [
+   17.7,
+   26.0
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "descoberta": {
+  "titulo": "Inventing Flight",
+  "autor": "Bryan Teoh",
+  "clima": "descoberta, encantamento",
+  "dur": 82.0,
+  "cresce": [
+   8.1
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "despedida": {
+  "titulo": "Go On Without Me",
+  "autor": "Bryan Teoh",
+  "clima": "despedida, emoção de orquestra",
+  "dur": 82.0,
+  "cresce": [
+   12.0,
+   24.1
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "detetive": {
+  "titulo": "Murder On The Bayou",
+  "autor": "Bryan Teoh",
+  "clima": "investigação, violão tenso",
+  "dur": 82.0,
+  "cresce": [
+   51.9,
+   64.5
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "encanto": {
+  "titulo": "Midnight in the Green House",
+  "autor": "Kevin MacLeod",
+  "clima": "segredo mágico, harpa e piano",
+  "dur": 82.0,
+  "cresce": [
+   14.0
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ },
+ "encontro": {
+  "titulo": "A Surprising Encounter",
+  "autor": "Kevin MacLeod",
+  "clima": "encontro curioso, cordas",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ },
+ "espera": {
+  "titulo": "Icicles Melting",
+  "autor": "Kevin MacLeod",
+  "clima": "tensão de espera, cordas beliscadas",
+  "dur": 82.0,
+  "cresce": [
+   6.0
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ },
+ "esperanca": {
+  "titulo": "Elevate Inspirate",
+  "autor": "Bryan Teoh",
+  "clima": "esperança, piano que cresce",
+  "dur": 62.4,
+  "cresce": [
+   19.7
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "estranho": {
+  "titulo": "Alternative Clock Dimension",
+  "autor": "Kevin MacLeod",
+  "clima": "surreal, relógio, sopros tortos",
+  "dur": 82.0,
+  "cresce": [
+   4.1,
+   54.4,
+   62.2,
+   77.6
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ },
+ "galinha": {
+  "titulo": "Spring Chicken",
+  "autor": "Bryan Teoh",
+  "clima": "correria cômica de orquestra",
+  "dur": 82.0,
+  "cresce": [
+   3.6
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "golpe": {
+  "titulo": "Patron Saint of Heists",
+  "autor": "Bryan Teoh",
+  "clima": "plano secreto, órgão, malícia",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "heroi": {
+  "titulo": "Honor Bound",
+  "autor": "Bryan Teoh",
+  "clima": "épico, coragem, começa contido",
+  "dur": 82.0,
+  "cresce": [
+   11.9
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "luzes": {
+  "titulo": "Mysterious Lights",
+  "autor": "Bryan Teoh",
+  "clima": "mistério suave, algo estranho no ar",
+  "dur": 82.0,
+  "cresce": [
+   4.3
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "malandro": {
+  "titulo": "Funkeriffic",
+  "autor": "Kevin MacLeod",
+  "clima": "malandragem, funk com baixo e órgão",
+  "dur": 82.0,
+  "cresce": [
+   10.2,
+   20.0,
+   27.7,
+   35.9
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "Dedicated to the Public Domain December 2016."
+ },
+ "neon": {
+  "titulo": "Soundtrack From the Starcourt Mall",
+  "autor": "Bryan Teoh",
+  "clima": "anos 80, sintetizador, shopping, tecnologia",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "paquera": {
+  "titulo": "Alls Fair In Love",
+  "autor": "Bryan Teoh",
+  "clima": "romance cômico",
+  "dur": 82.0,
+  "cresce": [
+   3.7,
+   9.9,
+   59.6,
+   70.1
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "progresso": {
+  "titulo": "From Page to Practice",
+  "autor": "Bryan Teoh",
+  "clima": "algo dando certo aos poucos, cordas e harpa",
+  "dur": 82.0,
+  "cresce": [
+   59.6
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "pulinho": {
+  "titulo": "Wakka Wakka",
+  "autor": "Bryan Teoh",
+  "clima": "comédia alegre com metais e swing",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "quintal": {
+  "titulo": "Pickled Pink",
+  "autor": "Kevin MacLeod",
+  "clima": "dia a dia engraçado, ukulele e tambor de aço",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "Available from freepd.com. CC0 license."
+ },
+ "robo": {
+  "titulo": "Bit Bit Loop",
+  "autor": "Kevin MacLeod",
+  "clima": "robô, computador, batida eletrônica",
+  "dur": 76.8,
+  "cresce": [
+   18.0
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "Album: Public Domain"
+ },
+ "sanfona": {
+  "titulo": "Windy Old Weather",
+  "autor": "Kevin MacLeod",
+  "clima": "casa de vó, interior, sanfona",
+  "dur": 82.0,
+  "cresce": [
+   23.6
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "Album: Public Domain"
+ },
+ "solidao": {
+  "titulo": "Isolation Waltz",
+  "autor": "Bryan Teoh",
+  "clima": "solidão, valsa lenta de ninar",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "sonho": {
+  "titulo": "Infinite Wonder",
+  "autor": "Kevin MacLeod",
+  "clima": "sonho, espaço, começa bem baixinho",
+  "dur": 82.0,
+  "cresce": [
+   26.3
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ },
+ "tardinha": {
+  "titulo": "Funshine",
+  "autor": "Kevin MacLeod",
+  "clima": "dia a dia leve, violão com gingado latino",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "Available from freepd.com. CC0 license."
+ },
+ "ternura": {
+  "titulo": "Slice of Life",
+  "autor": "Bryan Teoh",
+  "clima": "ternura de família, piano e flauta",
+  "dur": 82.0,
+  "cresce": [],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "travessura": {
+  "titulo": "Managing Mischief",
+  "autor": "Bryan Teoh",
+  "clima": "travessura, pisando de mansinho",
+  "dur": 82.0,
+  "cresce": [
+   3.7,
+   11.7
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "This piece was composed and dedicated to the Public Domain in 2020."
+ },
+ "vilao": {
+  "titulo": "Evil Incoming",
+  "autor": "Kevin MacLeod",
+  "clima": "ameaça chegando, tambores",
+  "dur": 82.0,
+  "cresce": [
+   21.8
+  ],
+  "licenca": "CC0 1.0 / domínio público, via FreePD.com",
+  "prova": "New music dedicated to the Public Domain October 2015."
+ }
+}
