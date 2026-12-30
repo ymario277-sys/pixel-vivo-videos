@@ -15,7 +15,7 @@ const noite = () => { cena(casa); luzes(casa.c, [.6, .7, 1.4, .65]); }, semCad =
 
 // ===== planos: plano(início, ({u: s desde o início, k: 0..1, t: tempo total, d: duração}) => {...}, [[atraso, 'som', volume], ...]) =====
 // 1. gancho: pergunta escrita já no quadro 0, rosto grande, algo acontecendo
-plano(0, ({u, t}) => { noite(); semCad(); ator(vo, S({x: .3, z: .6, ry: 6, cy: 16 * onda(t, .5)}, vivo(t), {...A('peito')}), 'desconfiado', mudo); camera(vai(sai(u / 1.6), [.35, 1.9, 5.2], [.35, 1.85, 4.3]), [.35, 1.95, .5], 40, {raio: 4}); }, [[0, 'grave', .6]]);
+plano(0, ({u, t}) => { noite(); semCad(); ator(vo, S({x: .3, z: .6, ry: 6, cy: 16 * onda(t, .5), ...A('peito')}, vivo(t)), 'desconfiado', mudo); camera(vai(sai(u / 1.6), [.35, 1.9, 5.2], [.35, 1.85, 4.3]), [.35, 1.95, .5], 40, {raio: 4}); }, [[0, 'grave', .6]]);
 topo(-.4, T('visita') + .25, ['QUEM BATE', 'ÀS 3 DA MANHÃ?'], {cor: ['#ffffff', '#ffd21f'], y: 330, tam: 128, gira: -2});
 // 2. detalhe: corte seco num objeto
 plano(T('às três') - .05, ({u, d}) => { noite(); camera(vai(suave(0, 1, u / d), [1.2, 2.75, -.55], [1.35, 2.92, -1.55]), [1.35, 2.92, -3.4], 36, {raio: 3}); F.visual({vinheta: .45}); }, [[0, 'relogio', 1]]);

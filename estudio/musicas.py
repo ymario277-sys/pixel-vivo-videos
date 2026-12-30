@@ -174,7 +174,89 @@ def _violao(dur, sem, tom):
         for i, j in enumerate([0, 1, 2, 1, 2, 1, 2, 1]): p.n(0, L[j % len(L)], k * 4 + i * .5 + .25, .8, 58, .012)
     return p.render(dur, 2.6, .7)
 def nada(dur, sem=1, tom=0): return np.zeros((int((dur + .5) * SR), 2), np.float32)
-TEMAS = {f.__name__: f for f in (festa, conga, suspense, vazio, piano, tensao, malandra, casa, misterio, saudade, nada)}
+def funk(dur, sem=1, tom=0):
+    """batidão carioca instrumental: tambor sincopado, baixo e assobio"""
+    p = Partitura(130, tom, sem); p.inst(0, 38, 116, 64, 10); p.inst(1, 78, 86, 72, 45); p.inst(2, 12, 90, 48, 35); p.inst(3, 81, 58, 84, 30); p.inst(9, 0, 104, 64, 15); A = ['Am', 'Am', 'F', 'E7']
+    M_ = ['A5:.5 -:.25 C6:.25 -:.25 B5:.25 A5:.5 E5:1 -:1', 'A5:.5 -:.25 C6:.25 -:.25 D6:.25 C6:.5 B5:.5 A5:.5 -:1', 'F5:.5 -:.25 A5:.25 -:.25 G5:.25 F5:.5 C5:1 -:1', 'E5:.5 -:.25 G#5:.25 -:.25 B5:.25 D6:.5 B5:.5 G#5:.5 -:1']
+    for k in range(int(dur / (4 * p.b)) + 1):
+        t = k * 4; c = A[k % 4]; b = baixo(c, 33)
+        for i in (0, .75, 1.5, 2.5, 3): p.n(0, b + (12 if i == 2.5 else 0), t + i, .35, 104)
+        if k % 8 >= 4: p.linha(1, M_[k % 4], t, 84, .8)
+        for i in (.5, 1.25, 2, 2.75, 3.5): p.n(2, acorde(c, 69)[int(i * 4) % 3], t + i, .2, 72)
+        if k % 8 >= 6: p.n(3, acorde(c, 69), t + 3, .5, 60)
+        p.grade('bumbo', 'X..X....X..X..x.', t, v=.95); p.grade(63, '...X..X...X.X...', t, v=.95); p.grade(64, 'x.......x.....XX', t, v=.8); p.grade('caixa', '....X.......X...' if k % 4 < 3 else '....X.......XxXX', t, v=.55); p.grade('chimbal', 'x.x.x.x.x.x.x.x.', t, v=.9); p.grade('palma', '......X.....X...', t, v=.6)
+    return p.render(dur) * .74
+def samba(dur, sem=1, tom=0):
+    """roda de samba leve: cavaquinho, sete cordas, surdo, pandeiro e tamborim"""
+    p = Partitura(100, tom, sem); p.inst(0, 25, 92, 78, 30); p.inst(1, 24, 104, 46, 30); p.inst(2, 73, 80, 64, 50); p.inst(9, 0, 88, 64, 20); A = ['C', 'A7', 'Dm7', 'G7', 'C', 'C7', 'F', 'G7']
+    M_ = ['-:.5 E5:.25 G5:.25 A5:.5 G5:.25 E5:.75 C5:.5 -:1', 'C#5:.5 E5:.25 G5:.75 E5:.5 C#5:.5 A4:.5 -:1', 'D5:.5 F5:.25 A5:.75 G5:.25 F5:.5 D5:.75 -:1', 'B4:.5 D5:.25 F5:.75 E5:.25 D5:.5 B4:.75 -:1', 'C5:.5 E5:.25 G5:.75 A5:.5 G5:.5 E5:.5 -:1', 'Bb4:.5 C5:.25 E5:.75 G5:.5 E5:.5 C5:.5 -:1', 'A4:.5 C5:.25 F5:.75 A5:.5 G5:.5 F5:.5 -:1', 'G5:.25 F5:.25 D5:.5 B4:.5 G4:.5 -:.5 G4:.25 A4:.25 B4:1']
+    for k in range(int(dur / (4 * p.b)) + 1):
+        t = k * 4; c = A[k % 8]; L = acorde(c, 72); b = baixo(c, 40)
+        for i, x in enumerate('x.xx.x.xx.x.xx.x'):
+            if x == 'x': p.n(0, L, t + i * .25, .14, 74 if i % 4 else 88, .004)
+        for q, i in ((b, 0), (b + 7, 1.5), (b + 12, 2), (b + 7, 3), (b + 4, 3.5)): p.n(1, q, t + i, .45, 90)
+        if k % 16 < 12: p.linha(2, M_[k % 8], t, 80, .85)
+        p.grade('surdo', 'o.......X.....x.', t, v=.95); p.grade('ganza', 'XooxXooxXooxXoox', t, v=.95); p.grade('tamborim', 'x.x.xx.x.x.xx.x.', t, v=.62); p.grade(79, 'x..x..x...x.x...', t, v=.35)
+    return p.render(dur) * .86
+def romance(dur, sem=1, tom=0):
+    """amor e fofura: piano, cordas e celesta"""
+    p = Partitura(76, tom, sem); p.inst(0, 0, 100, 58, 75); p.inst(1, 48, 74, 70, 80); p.inst(2, 8, 80, 84, 85); p.inst(3, 73, 72, 48, 80); p.inst(4, 32, 84, 64, 20); A = ['CM7', 'Am7', 'Dm7', 'G7', 'Em7', 'Am7', 'FM7', 'G7']
+    M_ = ['G5:1.5 E5:.5 B5:1 G5:1', 'A5:1.5 G5:.5 E5:2', 'F5:1.5 E5:.5 A5:1 F5:1', 'D5:1.5 F5:.5 B5:2', 'B5:1.5 A5:.5 G5:1 E5:1', 'C6:1.5 B5:.5 A5:2', 'A5:1 G5:.5 F5:.5 E5:1 C5:1', 'D5:1 G5:1 B4:2']
+    for k in range(int(dur / (4 * p.b)) + 1):
+        t = k * 4; c = A[k % 8]; L = acorde(c, 60); p.n(1, acorde(c, 62), t, 4, 50); p.n(4, baixo(c, 40), t, 1.8, 78); p.n(4, baixo(c, 40), t + 2.5, 1.3, 66)
+        for i in range(8): p.n(0, L[[0, 2, 1, 3, 2, 1, 2, 1][i] % len(L)], t + i * .5, .9, 58, .012)
+        p.linha(3 if k % 16 < 8 else 0, M_[k % 8], t, 76, .95)
+        if k % 2: p.linha(2, '-:2 G6:.25 E6:.25 C6:.25 G5:.25 -:1', t, 48)
+        p.grade('estalo', '....x.......x...', t, v=.25)
+    return p.render(dur, 2.2, .6) * .95
+def correria(dur, sem=1, tom=0):
+    """perseguição boba: sax, banjo e xilofone a galope"""
+    p = Partitura(168, tom, sem); p.inst(0, 65, 92, 60, 30); p.inst(1, 105, 82, 84, 25); p.inst(2, 13, 80, 44, 35); p.inst(3, 58, 100, 64, 15); p.inst(9, 0, 92, 64, 20); A = ['F', 'F', 'C7', 'F', 'Bb', 'F', 'G7', 'C7']
+    M_ = ['F5:.5 A5:.5 C6:.5 A5:.5 F5:.5 G5:.5 A5:.5 F5:.5', 'C6:.5! C6:.5 A5:.5 F5:.5 A5:1 -:1', 'G5:.5 Bb5:.5 C6:.5 Bb5:.5 G5:.5 A5:.5 Bb5:.5 G5:.5', 'A5:.5! G5:.5 F5:.5 E5:.5 F5:1 -:1', 'D6:.5 Bb5:.5 F5:.5 Bb5:.5 D6:.5 C6:.5 Bb5:.5 D6:.5', 'C6:.5! A5:.5 F5:.5 A5:.5 C6:1 -:1', 'B5:.5 D6:.5 G5:.5 B5:.5 D6:.5 C6:.5 B5:.5 A5:.5', 'G5:.5 E5:.5 G5:.5 Bb5:.5 C6:1! C6:1!']
+    for k in range(int(dur / (4 * p.b)) + 1):
+        t = k * 4; c = A[k % 8]; L = acorde(c, 67); b = baixo(c, 36); p.linha(0, M_[k % 8], t, 90, .7)
+        for i in range(4): p.n(3, b if i % 2 == 0 else b - 5, t + i, .4, 94); p.n(1, L, t + i + .5, .2, 76); p.n(1, L[i % 3], t + i + .25, .15, 56)
+        if k % 4 == 3: p.linha(2, 'F6:.25 E6:.25 D6:.25 C6:.25 Bb5:.25 A5:.25 G5:.25 F5:.25 -:2', t, 74)
+        p.grade('caixa', '..x...x...x...x.', t, v=.5); p.grade('bumbo', 'X...X...X...X...', t, v=.5); p.grade(76, 'x.xxx.xxx.xxx.xx', t, v=.45); p.grade('chimbal', '..x...x...x...x.', t, v=.8)
+        if k % 8 == 7: p.n(9, 49, t + 3.9, 1, 74)
+    return p.render(dur) * .76
+def novela(dur, sem=1, tom=0):
+    """traição e segredo: cordas nervosas, tímpano e pancadas de orquestra"""
+    p = Partitura(88, tom, sem); p.inst(0, 48, 100, 50, 60); p.inst(1, 44, 80, 80, 60); p.inst(2, 47, 108, 64, 55); p.inst(3, 55, 84, 64, 50); p.inst(4, 0, 88, 58, 60); p.inst(5, 43, 100, 70, 40); A = ['Dm', 'Bb', 'Gm', 'A7', 'Dm', 'F', 'Gm', 'A7']
+    M_ = ['D5:1.5 E5:.5 F5:1 A5:1', 'F5:1.5 E5:.5 D5:2', 'G5:1.5 A5:.5 Bb5:1 G5:1', 'A5:1 G5:.5 F5:.5 E5:2', 'D6:1.5 C6:.5 A5:1 F5:1', 'C6:1.5 Bb5:.5 A5:2', 'Bb5:1 A5:1 G5:1 D5:1', 'C#5:1 E5:1 A5:2']
+    for k in range(int(dur / (4 * p.b)) + 1):
+        t = k * 4; c = A[k % 8]; L = acorde(c, 60); b = baixo(c, 36); p.n(5, b, t, 3.6, 88)
+        for i in range(16): p.n(1, L[i % 3] if i % 4 else L[0], t + i * .25, .24, 52 + (18 if i % 4 == 0 else 0))
+        p.linha(0, M_[k % 8], t, 84, .98)
+        for i in range(8): p.n(4, L[[0, 1, 2, 1][i % 4]] + 12 * (i % 4 == 2), t + i * .5, .5, 58)
+        p.n(2, b, t, .6, 96); p.n(2, b, t + 2.5, .3, 70); p.n(2, b, t + 3, .6, 82)
+        if k % 4 == 0: p.n(3, [b + 24, *[q for q in L]], t, .5, 92)
+        if k % 4 == 3: p.b_('subida', t + 4 - 1.6 / p.b, .7)
+    return p.render(dur, 1.8, .5) * .82
+def heroi(dur, sem=1, tom=0):
+    """vitória e virada por cima: metais, marcha e cordas"""
+    p = Partitura(118, tom, sem); p.inst(0, 56, 96, 60, 50); p.inst(1, 60, 92, 78, 50); p.inst(2, 48, 88, 50, 60); p.inst(3, 58, 104, 64, 30); p.inst(4, 47, 96, 64, 45); p.inst(9, 0, 84, 64, 35); A = ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'G']
+    M_ = ['C5:.75 C5:.25 G5:2 E5:1', 'D5:.75 D5:.25 B5:2 G5:1', 'C6:1 B5:.5 A5:.5 E5:2', 'F5:.75 G5:.25 A5:1 C6:2', 'E6:1.5! D6:.5 C6:1 G5:1', 'D6:1.5 C6:.5 B5:1 G5:1', 'A5:.5 B5:.5 C6:1 A5:1 F5:1', 'G5:1 A5:.5 B5:.5 D6:2!']
+    for k in range(int(dur / (4 * p.b)) + 1):
+        t = k * 4; c = A[k % 8]; L = acorde(c, 64); b = baixo(c, 36); p.linha(0, M_[k % 8], t, 94, .95); p.n(1, L, t, 1.8, 72); p.n(1, L, t + 2, 1.8, 70); p.n(3, b, t, .9, 98); p.n(3, b + 7, t + 2, .9, 90); p.n(4, b, t, .5, 90)
+        for i in range(8): p.n(2, L[i % len(L)], t + i * .5, .48, 60)
+        p.grade('caixa', 'x..xx.xxx..xx.xx', t, v=.42); p.grade('bumbo', 'X.......X.......', t, v=.75)
+        if k % 4 == 0: p.b_('prato', t, .8)
+    return p.render(dur, 1.6, .45) * .72
+def fofo(dur, sem=1, tom=0):
+    """dia bom: ukulele, assobio, palmas"""
+    p = Partitura(112, tom, sem); p.inst(0, 24, 100, 74, 35, 1); p.inst(1, 78, 84, 56, 50); p.inst(2, 32, 100, 64, 15); p.inst(3, 11, 74, 44, 45); p.inst(9, 0, 74, 64, 25); A = ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C']
+    M_ = ['G5:.5 E5:.5 G5:.5 C6:.5 -:.5 B5:.5 A5:.5 G5:.5', 'D5:.5 G5:.5 B5:1 A5:.5 G5:.5 -:1', 'C6:.5 A5:.5 E5:.5 A5:.5 -:.5 G5:.5 E5:1', 'F5:.5 A5:.5 C6:1 A5:.5 F5:.5 -:1', 'E5:.5 G5:.5 C6:.5 D6:.5 E6:1 C6:1', 'D6:.5 B5:.5 G5:.5 B5:.5 D6:1 -:1', 'C6:.5 A5:.5 F5:.5 A5:.5 G5:.5 F5:.5 D5:1', 'E5:.5 G5:.5 C6:1 -:2']
+    for k in range(int(dur / (4 * p.b)) + 1):
+        t = k * 4; c = A[k % 8]; L = acorde(c, 62); b = baixo(c, 40)
+        for i, x in enumerate('x.xx.xx.'):
+            if x == 'x': p.n(0, L, t + i * .5, .3, 82 if i in (0, 3) else 66, .012)
+        p.n(2, b, t, .9, 92); p.n(2, b + 7 if b < 45 else b - 5, t + 2, .9, 84)
+        if k % 16 >= 2: p.linha(1, M_[k % 8], t, 78, .85)
+        if k % 2: p.linha(3, '-:3 G5:.25 C6:.25 E6:.5', t, 60)
+        p.grade('palma', '....X.......X...', t, v=.45); p.grade('ganza', 'x.xox.xox.xox.xo', t, v=.7); p.grade('bumbo', 'X.....x.X.......', t, v=.4)
+    return p.render(dur) * .92
+TEMAS = {f.__name__: f for f in (festa, conga, suspense, vazio, piano, tensao, malandra, casa, misterio, saudade, nada, funk, samba, romance, correria, novela, heroi, fofo)}
 def tema(nome, dur, sem=1, tom=0): return TEMAS[nome](dur, sem, tom)
 if __name__ == '__main__':
     import sys, time
