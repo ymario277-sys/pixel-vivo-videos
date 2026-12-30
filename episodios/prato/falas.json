@@ -1,0 +1,122 @@
+{
+ "titulo": "O prato a mais",
+ "vozes": {
+  "neto": {
+   "arq": "voz/narr2.mp3",
+   "texto": "Todo dia 31, a minha vó botava um prato a mais na mesa, e ninguém podia sentar naquela cadeira. Meu tio sentou uma vez, levou uma chinelada que dói até hoje. Aí, dez pra meia-noite, batiam na porta. Todo ano era um velhinho diferente, cansado, todo rasgado, com uma mala na mão. Ela servia lentilha, dava um abraço e falava. E meia-noite em ponto, ele sumia. Eu só fui entender depois de grande. Aquele velhinho era o ano velho. Lá fora, todo mundo gritando, já vai tarde! E a minha vó fazendo um prato pra ele. O 2020 chegou tão acabado que ela deu janta, banho e remédio de verme. Esse é o primeiro ano sem ela. Eu botei a mesa sozinho e botei o prato a mais. Era o 2026, todo arrebentado. Esse aí jurou que ia ser o meu ano. Ele não quis sentar, só me entregou um pote de sorvete. Eu abri. Era feijão, o feijão dela. Deu meia-noite. Lá fora, todo mundo gritando, já vai tarde! E eu falei: Obrigado, viu? Vai com Deus. Ele sorriu e sumiu. E eu, chorando, fui sentar naquela cadeira. Levei uma chinelada, do nada, Bença, vó."
+  },
+  "vo": {
+   "arq": "voz/vo.mp3",
+   "texto": "Obrigada, viu? Vai com Deus."
+  },
+  "velho": {
+   "arq": "voz/velho.mp3",
+   "texto": "Ela me deu no dia que eu nasci. Falou: guarda pro dia 31, que esse menino não come direito."
+  }
+ },
+ "pausa": 0.18,
+ "entre": 0.08,
+ "cauda": 3.2,
+ "linha": [
+  [
+   "neto",
+   0,
+   12.0
+  ],
+  [
+   "neto",
+   12.0,
+   13.44,
+   {
+    "depois": 0.95
+   }
+  ],
+  [
+   "neto",
+   13.44,
+   22.16
+  ],
+  [
+   "vo",
+   0,
+   2.51,
+   {
+    "depois": 0.12
+   }
+  ],
+  [
+   "neto",
+   22.16,
+   24.96,
+   {
+    "depois": 0.45
+   }
+  ],
+  [
+   "neto",
+   24.96,
+   41.2
+  ],
+  [
+   "neto",
+   41.2,
+   46.72,
+   {
+    "pausa": 0.34,
+    "depois": 0.75
+   }
+  ],
+  [
+   "neto",
+   46.72,
+   59.2,
+   {
+    "pausa": 0.22,
+    "depois": 0.25
+   }
+  ],
+  [
+   "velho",
+   0,
+   6.69,
+   {
+    "pausa": 0.32,
+    "depois": 0.3
+   }
+  ],
+  [
+   "neto",
+   59.2,
+   67.2,
+   {
+    "pausa": 0.24,
+    "depois": 0.15
+   }
+  ],
+  [
+   "neto",
+   67.2,
+   69.2,
+   {
+    "pausa": 0.35,
+    "depois": 0.55
+   }
+  ],
+  [
+   "neto",
+   69.2,
+   72.18,
+   {
+    "depois": 0.35
+   }
+  ],
+  [
+   "neto",
+   72.18,
+   75.73,
+   {
+    "pausa": 0.3
+   }
+  ]
+ ]
+}

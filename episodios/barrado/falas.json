@@ -1,0 +1,129 @@
+{
+ "titulo": "Barrado em 2027",
+ "vozes": {
+  "narr": {
+   "arq": "voz/narr1.mp3",
+   "texto": "Deu meia-noite. Todo mundo entrou em 2027. Menos você. Porque 2027 tem porteiro. E ele quer ver a sua mala. Ele puxa uma academia. Paga em janeiro, usada uma vez. Ele puxa 52 segundas-feiras, todas escrito_ agora vai! Ele puxa o seu celular. Mensagem pra ex, três da manhã. Oi, sumida. E a fila andando! Entrou a sua vó. Entrou seu chefe. Entrou o cachorro do vizinho. Entrou a sua ex, de VIP. A rua esvaziou. Apagaram a luz de 2026. Ficou só você, o porteiro e um rojão atrasado. Aí ele vira a mala de cabeça pra baixo e cai um papelzinho, amassado. Um desenho seu, de quando você tinha sete anos, escrito: Quando eu crescer, vou brincar todo dia. O porteiro tira os óculos, você balança a cabeça. Ele dobra o papel, bota no seu bolso e abre o portão. Você entra chorando! Fogos! A sua vó te abraça, todo mundo grita! E lá no fundo, de óculos escuro e pulseirinha VIP, alguém te espera. A fatura do cartão."
+  },
+  "voce": {
+   "arq": "voz/voce.mp3",
+   "texto": "Duas! Teve o dia da foto! Foi o corretor!"
+  },
+  "port": {
+   "arq": "voz/port.mp3",
+   "texto": "Com isso aqui, o senhor não entra. Isso aqui... o senhor não usou nenhum dia? Então, esse ano... usa."
+  },
+  "fatura": {
+   "arq": "voz/fatura.mp3",
+   "texto": "Oi, sumido! Oi, sumido!"
+  }
+ },
+ "pausa": 0.17,
+ "entre": 0.08,
+ "cauda": 3.1,
+ "linha": [
+  [
+   "narr",
+   0,
+   13.86
+  ],
+  [
+   "voce",
+   0,
+   1.92,
+   {
+    "depois": 0.12
+   }
+  ],
+  [
+   "narr",
+   13.86,
+   24.32
+  ],
+  [
+   "voce",
+   1.92,
+   3.16,
+   {
+    "depois": 0.12
+   }
+  ],
+  [
+   "port",
+   0,
+   2.56,
+   {
+    "depois": 0.12
+   }
+  ],
+  [
+   "narr",
+   24.32,
+   36.3
+  ],
+  [
+   "narr",
+   36.3,
+   40.3,
+   {
+    "depois": 1.15
+   }
+  ],
+  [
+   "narr",
+   40.3,
+   53.68,
+   {
+    "pausa": 0.26,
+    "depois": 0.3
+   }
+  ],
+  [
+   "port",
+   2.56,
+   5.62,
+   {
+    "pausa": 0.42,
+    "depois": 0.15
+   }
+  ],
+  [
+   "narr",
+   53.68,
+   55.06,
+   {
+    "depois": 0.12
+   }
+  ],
+  [
+   "port",
+   5.62,
+   8.12,
+   {
+    "pausa": 0.4,
+    "depois": 0.16
+   }
+  ],
+  [
+   "narr",
+   55.06,
+   68.72,
+   {
+    "depois": 0.12
+   }
+  ],
+  [
+   "narr",
+   68.72,
+   70.19,
+   {
+    "depois": 0.22
+   }
+  ],
+  [
+   "fatura",
+   0,
+   1.62
+  ]
+ ]
+}

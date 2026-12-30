@@ -1,0 +1,10 @@
+{
+  "name": "pixel-vivo-videos",
+  "private": true,
+  "description": "Estúdio de episódios 3D verticais, feitos por código",
+  "dependencies": {
+    "@fontsource/lilita-one": "^5.0.0",
+    "opentype.js": "1.3.4",
+    "three": "^0.188.0"
+  }
+}

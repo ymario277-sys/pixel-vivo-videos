@@ -1,0 +1,16 @@
+{
+ "titulo": "Modelo: visita às 3 da manhã",
+ "vozes": {
+  "narr": {"arq": "voz/modelo_narr.wav", "livre": {"voz": "M1", "vel": 1.14, "tom": 1}, "texto": "A minha vó recebeu uma visita às três da manhã. E a visita quase perdeu os dentes."},
+  "vo": {"arq": "voz/modelo_vo.wav", "livre": {"voz": "F5", "vel": 1.04, "tom": -1.5}, "texto": "Quem é que bate na minha porta uma hora dessas?"},
+  "seg": {"arq": "voz/modelo_seg.wav", "livre": {"voz": "M4", "vel": 1.04, "tom": 0}, "texto": "É a segunda-feira, minha senhora. Posso entrar?"}
+ },
+ "pausa": 0.18, "entre": 0.10, "cauda": 1.6,
+ "linha": [
+  ["narr", "A minha vó ... da manhã.", {"depois": 0.6}],
+  ["vo", {"depois": 0.25}],
+  ["seg", "É a segunda-feira, minha senhora.", {"depois": 0.2}],
+  ["seg", "Posso entrar?", {"depois": 0.3}],
+  ["narr", "E a visita ... os dentes."]
+ ]
+}
