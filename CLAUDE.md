@@ -122,6 +122,7 @@ Erros que já aconteceram: parede ou lustre na frente da câmera; teto estourado
 
 1. **Quando terminar de agendar**: mandar o MP4 com `SendUserFile` já nessa hora (a máquina pode ser trocada antes de o post sair, e o endereço de mídia do Zernio não abre daqui) e um recado curto: título, horário do Instagram, título + hashtags do YouTube e a pergunta "Posso postar este também no TikTok?". Se outros vídeos ainda esperam o sim do TikTok, liste todos na mesma pergunta. Entre 22h e 8h, sem notificação no celular.
 2. **Uns 7 minutos depois do horário** (agende um lembrete para esta mesma sessão com `send_later`): conferir com `posts_get_post`, avisar que saiu no Instagram com o link (use também `PushNotification`) e, se ainda não houve resposta, perguntar de novo do TikTok. Se falhou, dizer o motivo e corrigir.
+   - O TikTok costuma ficar em `uploading` de 3 a 15 minutos (a documentação do Zernio fala em até 48 h). É normal: **não poste de novo**, só confira mais tarde. Quando o TikTok daquele vídeo já estiver confirmado, marque o lembrete para uns 16 minutos depois do horário e mande os dois links de uma vez.
 3. **Depois do sim**: publicar no TikTok, conferir e, com as duas redes no ar, mandar os links, o título + hashtags do YouTube e o MP4 de novo (se a máquina foi trocada, dizer que é o arquivo já enviado nesta conversa).
 
 Se algo impedir o vídeo (ferramenta fora do ar, limite de uso), avise com clareza o que faltou e o que você fez. Nunca publique vídeo que não passou na conferência.
