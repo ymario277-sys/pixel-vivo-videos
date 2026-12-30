@@ -23,8 +23,12 @@ Canal de novelinhas 3D curtas em português do Brasil. **Tudo é feito por códi
 ## 2. Passo a passo de um episódio
 
 ```
-git pull; bash estudio/prepara.sh            # ~2 min numa máquina nova
+git pull; bash estudio/prepara.sh            # menos de 1 min numa máquina nova; pule se já houver .modelos/ e node_modules/
 ```
+
+A rotina acorda **a mesma conversa** duas vezes por dia: às 21h17 (vídeo das 12h do dia seguinte) e às 8h26 (vídeo das 19h do mesmo dia). A máquina pode ter sido trocada entre uma vez e outra: só o que está neste repositório e no Zernio sobrevive.
+
+0. **Antes de criar**: em `posts_list`, veja se os posts anteriores saíram e se o horário que você vai preencher está mesmo vazio. Horário já ocupado: não crie outro. Post que falhou: conserte primeiro.
 
 1. **Assunto** (10 min no máximo): leia `HISTORICO.md` (não repetir tema, cenário, virada nem formato dos últimos 8), veja os últimos posts e números no Zernio se der, e pesquise em uma leva só de 3 ou 4 buscas o que está em alta hoje no Brasil (memes, datas, novelas, assuntos do cotidiano, tendências de novelinha de IA). Escolha o que a maioria das pessoas vive em casa.
 2. **Roteiro**: `episodios/<nome>/falas.json` (nome curto, sem espaço nem acento). Receita na seção 3.
@@ -116,8 +120,8 @@ Erros que já aconteceram: parede ou lustre na frente da câmera; teto estourado
 
 ## 8. Avisos para a pessoa
 
-1. **Quando terminar de agendar**: mandar o MP4 com `SendUserFile` e um recado curto: título, horário do Instagram e a pergunta "Posso postar este também no TikTok?".
+1. **Quando terminar de agendar**: mandar o MP4 com `SendUserFile` já nessa hora (a máquina pode ser trocada antes de o post sair, e o endereço de mídia do Zernio não abre daqui) e um recado curto: título, horário do Instagram, título + hashtags do YouTube e a pergunta "Posso postar este também no TikTok?". Se outros vídeos ainda esperam o sim do TikTok, liste todos na mesma pergunta. Entre 22h e 8h, sem notificação no celular.
 2. **Uns 7 minutos depois do horário** (agende um lembrete para esta mesma sessão com `send_later`): conferir com `posts_get_post`, avisar que saiu no Instagram com o link (use também `PushNotification`) e, se ainda não houve resposta, perguntar de novo do TikTok. Se falhou, dizer o motivo e corrigir.
-3. **Depois do sim**: publicar no TikTok, conferir, mandar os links, o MP4 e o título + hashtags do YouTube.
+3. **Depois do sim**: publicar no TikTok, conferir e, com as duas redes no ar, mandar os links, o título + hashtags do YouTube e o MP4 de novo (se a máquina foi trocada, dizer que é o arquivo já enviado nesta conversa).
 
 Se algo impedir o vídeo (ferramenta fora do ar, limite de uso), avise com clareza o que faltou e o que você fez. Nunca publique vídeo que não passou na conferência.
