@@ -1,0 +1,231 @@
+{
+ "titulo": "Pudim contra o monstro do dia 31",
+ "vozes": {
+  "pudim": {
+   "arq": "voz/pudim_pudim.wav",
+   "texto": "Todo dia 31, um monstro ataca o céu. E só um guerreiro consegue vencer ele. Meu nome... é Pudim. E esse ano... eu fugi. No meu primeiro dia 31, tinha uma bebê chorando no berço. Eu deitei do lado dela e lati até o monstro ir embora. Funcionou. Virou meu emprego. Dez anos de plantão. Sem férias, sem décimo terceiro. O monstro grita: BUM! E sabe o que os humanos fazem? Batem palma. Pro monstro! Já venci o carteiro, a vassoura e o gato do vizinho. Só perdi pro aspirador. A gente não fala do aspirador. Mas eu fiquei velho. No primeiro BUM, minhas patas tremeram. E o grande Pudim... foi parar embaixo da cama. Ela deitou do meu lado. Igual eu fiz com ela. Ela latiu. A minha menina latiu pro monstro! Aí latiu o pai! Latiu a mãe! E a vó... jogou o chinelo! E o monstro... foi embora. Dez anos eu defendi essa família. Nessa noite, ela me defendeu. Enfim, paz. Ah, não... O aspirador!"
+  },
+  "menina": {
+   "arq": "voz/pudim_menina.wav",
+   "texto": "Pudim? Cê tá com medo? Eu também. Fica aí. Hoje o plantão é meu. Au! Au, au, au! Au, au!"
+  },
+  "pai": {
+   "arq": "voz/pudim_pai.mp3",
+   "texto": "Au! Au, au, au! Au!"
+  },
+  "mae": {
+   "arq": "voz/pudim_mae.wav",
+   "texto": "Au! Au, au! Au, au, au!",
+   "livre": {
+    "voz": "F4",
+    "vel": 1.15,
+    "tom": 1
+   }
+  },
+  "vo": {
+   "arq": "voz/pudim_vo.mp3",
+   "texto": "Passa fora! Desse aí... até eu tenho medo."
+  }
+ },
+ "pausa": 0.18,
+ "entre": 0.1,
+ "cauda": 2.2,
+ "linha": [
+  [
+   "pudim",
+   "Todo dia 31 ... vencer ele",
+   {
+    "depois": 0.1
+   }
+  ],
+  [
+   "pudim",
+   "Meu nome ... é Pudim",
+   {
+    "pausa": 0.24,
+    "depois": 0.22
+   }
+  ],
+  [
+   "pudim",
+   "E esse ano ... eu fugi",
+   {
+    "pausa": 0.26,
+    "depois": 0.34
+   }
+  ],
+  [
+   "pudim",
+   "No meu primeiro ... meu emprego",
+   {
+    "depois": 0.14
+   }
+  ],
+  [
+   "pudim",
+   "Dez anos de ... décimo terceiro",
+   {
+    "depois": 0.12
+   }
+  ],
+  [
+   "pudim",
+   "O monstro grita ... pro monstro",
+   {
+    "pausa": 0.2,
+    "depois": 0.16
+   }
+  ],
+  [
+   "pudim",
+   "Já venci ... fala do aspirador",
+   {
+    "pausa": 0.2,
+    "depois": 0.42
+   }
+  ],
+  [
+   "pudim",
+   "Mas eu fiquei ... da cama",
+   {
+    "pausa": 0.32,
+    "depois": 0.75
+   }
+  ],
+  [
+   "menina",
+   "Pudim ... com medo",
+   {
+    "pausa": 0.3,
+    "depois": 0.45
+   }
+  ],
+  [
+   "menina",
+   "Eu também",
+   {
+    "depois": 0.4
+   }
+  ],
+  [
+   "pudim",
+   "Ela deitou ... com ela",
+   {
+    "pausa": 0.3,
+    "depois": 0.4
+   }
+  ],
+  [
+   "menina",
+   "Fica aí ... é meu",
+   {
+    "pausa": 0.32,
+    "depois": 0.55
+   }
+  ],
+  [
+   "menina",
+   6.36,
+   9.04,
+   {
+    "pausa": 0.12,
+    "depois": 0.2
+   }
+  ],
+  [
+   "pudim",
+   "Ela latiu ... pro monstro",
+   {
+    "pausa": 0.24,
+    "depois": 0.12
+   }
+  ],
+  [
+   "pudim",
+   "Aí latiu o pai",
+   {
+    "depois": 0.02
+   }
+  ],
+  [
+   "pai",
+   1.9,
+   3.46,
+   {
+    "pausa": 0.08,
+    "depois": 0.05
+   }
+  ],
+  [
+   "pudim",
+   "Latiu a mãe",
+   {
+    "depois": 0.02
+   }
+  ],
+  [
+   "mae",
+   0.36,
+   1.46,
+   {
+    "pausa": 0.08,
+    "depois": 0.05
+   }
+  ],
+  [
+   "pudim",
+   "E a vó ... o chinelo",
+   {
+    "pausa": 0.26,
+    "depois": 0.05
+   }
+  ],
+  [
+   "vo",
+   "Passa fora",
+   {
+    "pausa": 0.12,
+    "depois": 0.6
+   }
+  ],
+  [
+   "pudim",
+   "E o monstro ... foi embora",
+   {
+    "pausa": 0.36,
+    "depois": 0.55
+   }
+  ],
+  [
+   "pudim",
+   "Dez anos eu ... me defendeu",
+   {
+    "pausa": 0.34,
+    "depois": 0.6
+   }
+  ],
+  [
+   "pudim",
+   "Enfim, paz",
+   {
+    "pausa": 0.34,
+    "depois": 1.2
+   }
+  ],
+  [
+   "pudim",
+   "Ah, não ... O aspirador",
+   {
+    "pausa": 0.24,
+    "depois": 0.4
+   }
+  ],
+  [
+   "vo",
+   "Desse aí ... tenho medo",
+   {
+    "pausa": 0.3
+   }
+  ]
+ ]
+}

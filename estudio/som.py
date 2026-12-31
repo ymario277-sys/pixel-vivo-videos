@@ -5,6 +5,7 @@ Lê .trabalho/<nome>/info.json (efeitos e trechos de música marcados em cenas.j
 import json, sys, os, glob, re, subprocess, zlib, numpy as np, soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
+from scipy.signal import butter, sosfiltfilt
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{R}/estudio')
 import musicas, sons, trilhas
 from musicas import SR, filtro
@@ -19,6 +20,17 @@ def forca(y): z = filtro(filtro(y.mean(1), 'high', 110), 'low', 9000); b = np.sq
 def limita(x, teto=.74):
     n = int(.0035 * SR); p = maximum_filter1d(np.abs(x).max(1), 2 * n + 1); g = np.minimum(1, teto / np.maximum(p, 1e-9)); return x * uniform_filter1d(g, n)[:, None]
 def lufs(arq): t = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', arq, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; u = t[t.rindex('Summary'):]; f = lambda k: float(re.search(k + r':\s+(-?[\d.]+|-inf)', u)[1]); return f('I'), f('LRA'), f('Peak')
+def faixa_fala(x): return sosfiltfilt(butter(1, (380, 3800), 'band', fs=SR, output='sos'), x, axis=0)
+def abafadas(nome, V, M, E, minimo=6):
+    """avisa quais palavras ficam cobertas por música e efeitos (compara só a faixa da fala, 300 a 4000 Hz, no miolo de cada palavra)"""
+    arq = f'{R}/episodios/{nome}/linha.json'
+    if not os.path.exists(arq): return
+    q = int(.02 * SR); v, m, e = [(lambda y: np.add.reduceat(y ** 2, np.arange(0, len(y), q)) / q + 1e-12)(filtro(x, 'band', (300, 4000), 2)) for x in (V, M, E)]; L = []
+    for w, a, b, _ in json.load(open(arq))['palavras']:
+        i, j = int(a / .02), max(int(b / .02), int(a / .02) + 4); x = v[i:j]; k = x >= np.percentile(x, 50)  # metade mais forte da palavra
+        d = 10 * np.log10(x[k].mean() / (m[i:j][k].mean() + e[i:j][k].mean()))
+        if d < minimo: L.append(f'{w} {a:.2f}s ({d:+.0f} dB, {"efeito" if e[i:j][k].mean() > m[i:j][k].mean() else "música"})')
+    print('palavras cobertas: ' + (', '.join(L) or 'nenhuma'))
 def main(nome):
     P = f'{R}/.trabalho/{nome}'; I = json.load(open(f'{P}/info.json')); N = int(I['total'] * SR); t = np.arange(N) / SR; semente = zlib.crc32(nome.encode()) % 997; tom0 = [0, 2, -2, 1, -1, 3, -3][semente % 7]
     V = np.zeros(N, np.float32)
@@ -38,8 +50,11 @@ def main(nome):
     for s in I['sons']:
         k = conta.get(s['n'], 0); conta[s['n']] = k + 1; x = sons.som(s['n'], k) * s['v'] * .58; p = s.get('x', 0) or 0; a = int(max(0, s['t']) * SR); b = min(N, a + len(x))
         if b > a: E[a:b] += x[:b - a] * np.array([min(1, 1 - p), min(1, 1 + p)], np.float32)
-    duck = 10 ** (-12 * env / 20); duckE = 10 ** (-4.5 * env / 20); X = V[:, None] * np.array([1, 1], np.float32) + M * duck[:, None] + E * duckE[:, None]; X = filtro(X, 'high', 28)
+    duck = 10 ** (-12 * env / 20); duckE = 10 ** (-4.5 * env / 20)
+    for Z, dB in ((M, 3), (E, 9)): Z -= (faixa_fala(Z) * (1 - 10 ** (-dB * env / 20))[:, None]).astype(np.float32)  # abre espaço só na faixa da voz: graves e brilho ficam
+    X = V[:, None] * np.array([1, 1], np.float32) + M * duck[:, None] + E * duckE[:, None]; X = filtro(X, 'high', 28)
     fala = env > .6; q = lambda z: 20 * np.log10(np.sqrt((z[fala] ** 2).mean()) + 1e-9); print(f'na fala: voz {q(V):.1f} dB | música {q((M * duck[:, None]).mean(1)):.1f} dB | efeitos {q((E * duckE[:, None]).mean(1)):.1f} dB')
+    abafadas(nome, V, (M * duck[:, None]).mean(1), (E * duckE[:, None]).mean(1))
     sf.write(f'{P}/bruto.wav', X.astype(np.float32), SR, subtype='FLOAT'); g = 10 ** ((-14 - lufs(f'{P}/bruto.wav')[0]) / 20)
     for _ in range(3):  # o limitador tira um pouco de volume: compensa
         y = limita(X * g); sf.write(f'{P}/mix.wav', y.astype(np.float32), SR, subtype='FLOAT'); i, lra, pk = lufs(f'{P}/mix.wav')

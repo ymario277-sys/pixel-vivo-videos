@@ -1,0 +1,16 @@
+Gravações de verdade em domínio público (CC0 1.0): podem ser usadas em qualquer vídeo, sem crédito obrigatório.
+https://creativecommons.org/publicdomain/zero/1.0/
+Tiradas do OpenGameArt (cortadas, com volume acertado e convertidas para ogg 48 kHz):
+
+latido1..4      Dog barking mono, HaelDB                          https://opengameart.org/content/dog-barking-mono
+latido5..6      Dog sounds, pauliuw                               https://opengameart.org/content/dog-sounds
+choro1..3       Dog sounds, pauliuw                               https://opengameart.org/content/dog-sounds
+rosna1..2       Dog Snarl Grunt Grumble, qubodup                  https://opengameart.org/content/dog-snarl-grunt-grumble
+aspirador       General Household Sound Effects, bretbernhoft     https://opengameart.org/content/general-household-sound-effects
+fogos_gente     Fireworks With Applause Happy People, Almitory    https://opengameart.org/content/fireworks-with-applause-happy-people
+viva            Cheers, Nocturnal_Vanguard                        https://opengameart.org/content/cheers-0
+grilos          Crickets Ambient Noise, Wolfgang_                 https://opengameart.org/content/crickets-ambient-noise-loopable
+fogo_*          25 CC0 bang/firework SFX, rubberduck              https://opengameart.org/content/25-cc0-bang-firework-sfx
+bebe            Baby Sound Effect, TokyoGeisha                    https://opengameart.org/content/baby-sound-effect
+rugido*         80 CC0 creature SFX 1 e 2, rubberduck             https://opengameart.org/content/80-cc0-creature-sfx
+                                                                  https://opengameart.org/content/80-cc0-creture-sfx-2

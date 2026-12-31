@@ -221,9 +221,48 @@ def vento(k): d = 3.0; r = np.random.default_rng(181); a = np.interp(np.linspace
 def grilo(k): t = T(.022); p = np.sin(2 * np.pi * 4350 * t) * np.sin(np.pi * t / .022); return eco(junta(*[(p, c * .46 + i * .036, .5, .5) for c in range(4) for i in range(3)]), .5, .2, 9000)
 @s_
 def balao(k): return junta((estouro(0), 0, .9))
-NIVEL = {'vum': .42, 'papel': .5, 'folhas': .6, 'ting': .5, 'magia': .5, 'grilo': .35, 'vento': .6, 'teclas': .55, 'fungada': .5, 'passos': .6, 'patas': .5, 'pavio': .7, 'lapis': .6, 'clic': .6, 'pulo': .5, 'tremor': .5, 'chocalho': .5, 'caixa': .75, 'erro': .55, 'notif': .6, 'aranha': .6, 'corda': .5, 'latido': .6, 'crianca': .55, 'chuva': .45, 'desmancha': .55, 'portal': .8, 'relogio': .6}
+# ----- gravações de verdade, livres (CC0): bicho, monstro, fogos e casa (estudio/sons/livres) -----
+def li(n, semi=0, v=1.0): return am(f'livres/{n}', semi, v)
+def sobe(x, d): x = est(x).copy(); n = int(d * SR); x[:n] *= np.linspace(0, 1, n)[:, None] ** 1.5; return x
+@s_
+def latidao(k): return eco(li(f'latido{1 + k % 4}', [0, -1.2, .8, -.6, .4][k % 5]), .5, .12, 4500)
+@s_
+def latidinho(k): return li(f'latido{1 + k % 4}', 7.5 + (k % 3) * .7)
+@s_
+def chorocao(k): return li(f'choro{1 + k % 3}', [0, 1.5, 0][k % 3])
+@s_
+def rosna(k): return li(f'rosna{1 + k % 2}', -2)
+@s_
+def rugido(k): t = T(1.9); return eco(junta((li('rugido5', -6.5), 0, 1), (li('rugido2', -8), .05, .8, -.3), (li('rugido4', -5), .12, .7, .3), (np.tanh(2.2 * np.sin(varre(74 + 6 * (k % 3), 38, 1.9, .8, .06, 23))) * np.sin(np.pi * np.minimum(1, t / 1.9)) ** .6, 0, .55), (fogo(k), .02, .6)), 1.6, .28, 3200)
+@s_
+def rugidinho(k): return junta((li('rugido6', 6 + k % 2), 0, .9), (li('rugido1', 8), .42, .6))
+@s_
+def fogo(k): L = ['b01', 'f01', 'b06', 'f04', 'b03', 'f02', 'b09', 'f05', 'b07', 'f03', 'f06']; return li('fogo_' + L[k % 11], [0, -2, 1][k % 3])
+@s_
+def fogosreal(k): return corpo(li('fogos_gente'), .05, .6)
+@s_
+def viva(k): return li('viva', [0, 1, -1][k % 3])
+@s_
+def grilos(k): return corpo(li('grilos'), .3, .5)
+@s_
+def nenem(k): return li('bebe', [0, 1.5, -1][k % 3])
+@s_
+def aspirador(k): return corpo(li('aspirador'), .05, .3)
+@s_
+def ligaasp(k): # motor pega e sobe até o tom cheio
+    x = li('aspirador')[:int(2.4 * SR)]; n = int(2.4 * SR); f = np.interp(np.arange(n) / SR, [0, .10, .75, 2.4], [.18, .35, 1.0, 1.0]); p = np.minimum(np.cumsum(f), len(x) - 1); y = np.stack([np.interp(p, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1); return junta((clic(1), 0, .9), (corpo(sobe(y, .5), .01, .25), .04, 1))
+NIVEL = {'vum': .42, 'papel': .5, 'folhas': .6, 'ting': .5, 'magia': .5, 'grilo': .35, 'vento': .6, 'teclas': .55, 'fungada': .5, 'passos': .6, 'patas': .5, 'pavio': .7, 'lapis': .6, 'clic': .6, 'pulo': .5, 'tremor': .5, 'chocalho': .5, 'caixa': .75, 'erro': .55, 'notif': .6, 'aranha': .6, 'corda': .5, 'latido': .6, 'crianca': .55, 'chuva': .45, 'desmancha': .55, 'portal': .8, 'relogio': .6, 'latidao': .85, 'latidinho': .6, 'chorocao': .5, 'rosna': .6, 'rugido': 1.0, 'rugidinho': .55, 'fogo': .9, 'fogosreal': .5, 'viva': .6, 'grilos': .3, 'nenem': .5, 'aspirador': .42, 'ligaasp': .5}
 @functools.lru_cache(600)
-def som(nome, k=0): x = est(np.asarray(S[nome](k), np.float32)); p = np.percentile(abs(x), 99.95); return (x / (p + 1e-9) * .5 * NIVEL.get(nome, 1.0)).astype(np.float32)
+def som(nome, k=0):
+    """'nome' | 'nome:2.5' (só esses segundos, repetindo se faltar, com saída suave) | 'arq:voz/coro.wav' (arquivo de .trabalho)"""
+    b, _, d = nome.partition(':')
+    if b == 'arq': x, sr = sf.read(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.trabalho', d), dtype='float32', always_2d=True); assert sr == SR, f'{d}: use 48 kHz'; x = x if x.shape[1] == 2 else np.repeat(x[:, :1], 2, 1)
+    else: x = est(np.asarray(S[b](k), np.float32))
+    if d and b != 'arq':
+        n = int(float(d) * SR); q = int(.12 * SR)
+        while len(x) < n: y = x[:].copy(); w = np.linspace(0, 1, q)[:, None]; m = x[-q:] * (1 - w) + y[:q] * w; x = np.concatenate([x[:-q], m, y[q:]])
+        x = corpo(x[:n].copy(), .004, min(.3, float(d) * .25))
+    p = np.percentile(abs(x), 99.95); return (x / (p + 1e-9) * .5 * NIVEL.get(b, 1.0)).astype(np.float32)
 if __name__ == '__main__':
     import time
     for n in sys.argv[1:] or sorted(S): a = time.time(); x = som(n); r = np.sqrt((x ** 2).mean()); X = abs(np.fft.rfft(x.mean(1))); f = np.fft.rfftfreq(len(x), 1 / SR); print(f'{n:10s} {len(x) / SR:4.2f}s pico {abs(x).max():.2f} rms {20 * np.log10(r):6.1f}  centro {int((X * f).sum() / X.sum()):5d} Hz  {time.time() - a:.2f}s')

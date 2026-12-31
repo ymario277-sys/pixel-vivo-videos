@@ -98,6 +98,7 @@ function boca(g, e, p, t) {
 
 export function desenhaRosto(g, S, e, p, t = 0) {
   g.setTransform(S / 512, 0, 0, S / 512, 0, 0); g.globalAlpha = 1; g.fillStyle = p.pele; g.fillRect(0, 0, 512, 512);
+  if (p.fundo) p.fundo(g, e, t); // manchas do pelo, por baixo dos olhos
   const cora = Math.max(e.corado || 0, p.blush || 0);
   if (cora) for (const s of [-1, 1]) { const q = g.createRadialGradient(256 + s * 158, 322, 4, 256 + s * 158, 322, 58); q.addColorStop(0, `rgba(255,70,90,${.42 * cora})`); q.addColorStop(1, 'rgba(255,70,90,0)'); g.fillStyle = q; g.fillRect(256 + s * 158 - 70, 250, 140, 140); }
   if (p.sarda) { g.fillStyle = 'rgba(140,60,20,.45)'; for (const s of [-1, 1]) for (const [x, y] of [[132, 306], [154, 298], [174, 312], [146, 322], [166, 328]]) { el(g, 256 + s * x, y, 5, 5); g.fill(); } }
