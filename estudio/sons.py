@@ -253,6 +253,28 @@ def ligaasp(k): # motor pega e sobe até o tom cheio
     x = li('aspirador')[:int(2.4 * SR)]; n = int(2.4 * SR); f = np.interp(np.arange(n) / SR, [0, .10, .75, 2.4], [.18, .35, 1.0, 1.0]); p = np.minimum(np.cumsum(f), len(x) - 1); y = np.stack([np.interp(p, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1); return junta((clic(1), 0, .9), (corpo(sobe(y, .5), .01, .25), .04, 1))
 NIVEL = {'vum': .42, 'papel': .5, 'folhas': .6, 'ting': .5, 'magia': .5, 'grilo': .35, 'vento': .6, 'teclas': .55, 'fungada': .5, 'passos': .6, 'patas': .5, 'pavio': .7, 'lapis': .6, 'clic': .6, 'pulo': .5, 'tremor': .5, 'chocalho': .5, 'caixa': .75, 'erro': .55, 'notif': .6, 'aranha': .6, 'corda': .5, 'latido': .6, 'crianca': .55, 'chuva': .45, 'desmancha': .55, 'portal': .8, 'relogio': .6, 'latidao': .85, 'latidinho': .6, 'chorocao': .5, 'rosna': .6, 'rugido': 1.0, 'rugidinho': .55, 'fogo': .9, 'fogosreal': .5, 'viva': .6, 'grilos': .3, 'nenem': .5, 'aspirador': .42, 'ligaasp': .5}
 @functools.lru_cache(600)
+# ----- telefone -----
+def campainha(d, tom=1.0, v=20, cauda=.5):
+    """duas sinetas de telefone antigo batidas por um martelinho"""
+    n = int((d + cauda) * SR); y = np.zeros(n); B = [sino(f * tom, .5, .5, 6.5) for f in (1010, 1290)]; i = 0
+    while i / (2 * v) < d: a = int(i / (2 * v) * SR); b = B[i % 2]; m = min(n - a, len(b)); y[a:a + m] += b[:m]; i += 1
+    return (np.tanh(y * .55) * .8).astype(np.float32)
+@s_
+def telefone(k): return eco(campainha(.55, [1, 1.12, .90, 1.24, 1.05][k % 5]), .4, .10, 7000)
+@s_
+def trim(k): return eco(campainha(.20, [1.1, 1.24, 1.0, 1.32][k % 4], 22, .35), .4, .12, 8000)
+@s_
+def telefonao(k): return eco(junta((campainha(.95, .84, 19, .8), 0, 1), (campainha(.95, .845, 19, .8), .004, .5, .4)), 1.3, .26, 5200)
+@s_
+def ocupado(k): return corpo(junta(*[(corpo(np.sin(2 * np.pi * 425 * T(.25)) + .12 * np.sin(2 * np.pi * 1275 * T(.25)), .006, .012) * .5, i * .5, 1) for i in range(6)]), .002, .02)
+@s_
+def gancho(k): return junta((ke('impactPlate_light', k, 5, -3), 0, .7), (ke('switch', 2, 7), .03, .8), (ke('impactWood_light', 2, 5, 2), .05, .6))
+@s_
+def marola(k): d = 1.7; t = T(d); e = np.minimum(1, t / .10) * np.exp(-np.maximum(0, t - .12) * 2.6); return junta((np.stack([(filtro(ru(d, 201 + i), 'band', (130, 1100)) * 1.9 + filtro(ru(d, 205 + i), 'high', 2600) * .11) * e for i in (0, 1)], 1).astype(np.float32), 0, .9), (tum(0), .02, .5), (bolha(0), .45, .4))
+@s_
+def tirolesa(k): d = 2.4; t = T(d); f = varre(150, 470, d, .7, .015, 9); x = filtro(np.tanh(2.2 * np.sin(f) + .8 * np.sin(2.02 * f)), 'band', (300, 4200)) * (.72 + .28 * np.sin(2 * np.pi * 26 * t)); return corpo(junta((x, 0, .34), (faixa_(d, 500, 3400, 1.5, 211), 0, .7)), .06, .25)
+@s_
+def correria(k): r = np.random.default_rng(220 + k); return junta(*[(ke(['footstep_concrete', 'footstep_wood', 'footstep_carpet'][i % 3], int(r.integers(5)), 5, r.uniform(-3, 4)), r.uniform(0, 1.25), r.uniform(.4, .95), r.uniform(-.8, .8)) for i in range(38)])
 def som(nome, k=0):
     """'nome' | 'nome:2.5' (só esses segundos, repetindo se faltar, com saída suave) | 'arq:voz/coro.wav' (arquivo de .trabalho)"""
     b, _, d = nome.partition(':')

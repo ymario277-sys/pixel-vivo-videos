@@ -14,8 +14,11 @@ def segue(x, sobe, desce, passo=48):
     e = np.sqrt(np.add.reduceat(x ** 2, np.arange(0, len(x), passo)) / passo); a, d = np.exp(-passo / SR / sobe), np.exp(-passo / SR / desce); y = np.empty_like(e); v = 0.
     for i, q in enumerate(e): v = q + (v - q) * (a if q > v else d); y[i] = v
     return np.interp(np.arange(len(x)), np.arange(len(e)) * passo, y)
+def nivela(x, alvo=-23, forca=.62, maximo=12):
+    """levanta sozinha a fala que saiu baixinha (fim de frase, sussurro), sem mexer no silêncio"""
+    e = 20 * np.log10(segue(x, .02, .22) + 1e-7); g = np.clip((alvo - e) * forca, 0, maximo) * np.clip((e + 60) / 12, 0, 1); return x * 10 ** (uniform_filter1d(g, int(.06 * SR)) / 20)
 def voz(x):
-    x = filtro(x, 'high', 85); x = x + .32 * filtro(x, 'band', (2600, 6200), 1) - .10 * filtro(x, 'band', (220, 420), 1); e = segue(x, .004, .11); lim = 10 ** (-21 / 20); g = np.where(e > lim, (np.maximum(e, 1e-6) / lim) ** (1 / 2.6 - 1), 1); return x * g * 1.35
+    x = nivela(filtro(x, 'high', 85)); x = x + .32 * filtro(x, 'band', (2600, 6200), 1) - .10 * filtro(x, 'band', (220, 420), 1); e = segue(x, .004, .11); lim = 10 ** (-21 / 20); g = np.where(e > lim, (np.maximum(e, 1e-6) / lim) ** (1 / 2.6 - 1), 1); return x * g * 1.35
 def forca(y): z = filtro(filtro(y.mean(1), 'high', 110), 'low', 9000); b = np.sqrt(np.convolve(z ** 2, np.ones(4800) / 4800, 'same')); return np.percentile(b, 75) + 1e-6
 def limita(x, teto=.74):
     n = int(.0035 * SR); p = maximum_filter1d(np.abs(x).max(1), 2 * n + 1); g = np.minimum(1, teto / np.maximum(p, 1e-9)); return x * uniform_filter1d(g, n)[:, None]
@@ -34,7 +37,12 @@ def abafadas(nome, V, M, E, minimo=6):
 def main(nome):
     P = f'{R}/.trabalho/{nome}'; I = json.load(open(f'{P}/info.json')); N = int(I['total'] * SR); t = np.arange(N) / SR; semente = zlib.crc32(nome.encode()) % 997; tom0 = [0, 2, -2, 1, -1, 3, -3][semente % 7]
     V = np.zeros(N, np.float32)
-    for f in sorted(glob.glob(f'{P}/voz_*.wav')): x = sf.read(f, dtype='float32')[0][:N]; V[:len(x)] += voz(x).astype(np.float32)
+    arq = f'{R}/episodios/{nome}/linha.json'; frases = json.load(open(arq))['trechos'] if os.path.exists(arq) else []
+    for f in sorted(glob.glob(f'{P}/voz_*.wav')):
+        x = voz(sf.read(f, dtype='float32')[0][:N]); quem = os.path.basename(f)[4:-4]
+        for q, a, b in frases:  # aproxima o volume de uma frase para outra (70% do caminho), para ninguém ficar baixo demais
+            if q == quem and b - a > .15: i, j = int(a * SR), int(b * SR); z = filtro(x[i:j], 'band', (200, 5000), 2); n = np.sqrt(np.convolve(z ** 2, np.ones(4800) / 4800, 'same')); x[i:j] *= 10 ** (np.clip((-21.5 - 20 * np.log10(np.percentile(n, 80) + 1e-7)) * .7, -3, 6) / 20)
+        V[:len(x)] += x.astype(np.float32)
     env = np.clip(segue(V, .03, .30) / 10 ** (-24 / 20), 0, 1)
     M = np.zeros((N, 2), np.float32); L = I['musica']
     pos = {}

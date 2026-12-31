@@ -2,7 +2,8 @@
 """Monta a linha do tempo de um episódio a partir de episodios/<nome>/falas.json.
 Junta as vozes, encurta silêncios, alinha o texto do roteiro às palavras ouvidas e mede o volume (boca).
 "linha" aceita: 0.5 (silêncio em s) | ["quem"] (a voz toda) | ["quem", "frase exata do texto"] | ["quem", "começo ... fim"] | ["quem", de_s, ate_s];
-o último item pode ser {"pausa": maior silêncio dentro do trecho, "depois": silêncio depois, "n": qual ocorrência da frase}.
+o último item pode ser {"pausa": maior silêncio dentro do trecho, "depois": silêncio depois, "n": qual ocorrência da frase, "vel": 1.12 = fala 12% mais rápida sem afinar}.
+"vel" também pode ficar em cada voz ou na raiz do falas.json (vale para tudo): comédia aguenta 1.10 a 1.18; emoção, até 1.06.
 Uso: python3 estudio/tempo.py <nome>     Saída: .trabalho/<nome>/voz_<quem>.wav e episodios/<nome>/linha.json"""
 import json, sys, os, subprocess, difflib, re, unicodedata
 import numpy as np, soundfile as sf
@@ -13,6 +14,9 @@ IGUAL = {'ce': 'voce', 'pra': 'para', 'vo': 'avo', 'escuro': 'escuros'}
 def le(arq):
     b = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', arq, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     return np.frombuffer(b, np.float32).copy()
+def acelera(x, vel):
+    if abs(vel - 1) < .005: return x
+    b = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={vel}', '-f', 'f32le', '-ar', str(SR), '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout; y = np.frombuffer(b, np.float32).copy(); n = int(len(x) / vel); return np.pad(y, (0, max(0, n - len(y))))[:n]
 def rms(x, passo=480, jan=960):
     n = len(x) // passo + 1; y = np.pad(x, (jan // 2, jan)); return np.sqrt(np.array([np.mean(y[i * passo:i * passo + jan] ** 2) for i in range(n)]) + 1e-12)
 def alinha(texto, ouvido):
@@ -47,6 +51,11 @@ def main(nome):
     for item in F['linha']:
         if isinstance(item, (int, float)): cur += item; continue
         q, *r = item; o = r.pop() if r and isinstance(r[-1], dict) else {}; v = V[q]; de, ate = (0, len(v['x']) / SR) if not r else trecho(v, r[0], o.get('n', 0)) if isinstance(r[0], str) else r; pmax = o.get('pausa', F.get('pausa', .22)); n0, n1 = int(de * SR), min(int(ate * SR), len(v['x'])); r = v['r'][n0 // 480:n1 // 480 + 1]; quieto = r < .045
+        k = len(quieto)  # estalo colado no corte (comecinho da frase seguinte, depois de um silêncio): joga fora
+        while k and quieto[k - 1]: k -= 1
+        j = k
+        while j and not quieto[j - 1]: j -= 1
+        if 0 < k - j <= 8 and len(quieto) - k <= 2 and j >= 10 and quieto[j - 10:j].all(): n1 = n0 + j * 480; r, quieto = r[:j], quieto[:j]
         cortes, i = [], 0   # silêncios longos: tira o miolo
         while i < len(quieto):
             if not quieto[i]: i += 1; continue
@@ -65,11 +74,11 @@ def main(nome):
         fd = 240
         for z in y:
             k = min(fd, len(z) // 2); z[:k] *= np.linspace(0, 1, k); z[-k:] *= np.linspace(1, 0, k)
-        y = np.concatenate(y) * v['ganho']; ini = cur
+        vel = o.get('vel', F['vozes'][q].get('vel', F.get('vel', 1))); y = acelera(np.concatenate(y) * v['ganho'], vel); ini = cur
         def novo(t):
             n = t * SR
             for a, b, o_ in mapa:
-                if n <= b: return ini + (o_ + max(0, n - a)) / SR
+                if n <= b: return ini + (o_ + max(0, n - a)) / SR / vel
             return ini + len(y) / SR
         ps = [[w, t] for w, t in v['W'] if de - .05 <= t < ate - .02]; R = rms(y)
         for i, (w, t) in enumerate(ps):

@@ -39,7 +39,7 @@ const el = (g, x, y, a, b, r = 0) => { g.beginPath(); g.ellipse(x, y, Math.max(.
 const traco = (g, c = PRETO, l = LIN) => { g.strokeStyle = c; g.lineWidth = l; g.lineCap = g.lineJoin = 'round'; g.stroke(); };
 
 function olho(g, tipo, s, e, p, t) { // s = -1 lado esquerdo da tela, 1 direito
-  const k = p.olhoEsc || 1, fecha = clamp(e.pisca || 0), ox = (e.ox || 0) * 26, oy = (e.oy || 0) * 18;
+  const k = p.olhoEsc || 1, fecha = clamp(Math.max(e.pisca || 0, e.piscadela && s > 0 ? e.piscadela : 0)), ox = (e.ox || 0) * 26, oy = (e.oy || 0) * 18;
   g.save(); g.translate(256 + s * EX + ox, EY + oy); g.scale(k, k); const rx = 29, ry = 49;
   const bola = (a, b) => { el(g, 0, 0, a, b); g.fillStyle = p.olho || PRETO; g.fill(); g.fillStyle = '#fff'; el(g, -a * .28, -b * .4, a * .36, b * .25); g.fill(); g.globalAlpha = .75; el(g, a * .3, b * .42, a * .17, b * .12); g.fill(); g.globalAlpha = 1; };
   const palpebra = (y0, y1) => { g.beginPath(); g.moveTo(-60, -90); g.lineTo(60, -90); g.lineTo(60, s > 0 ? y1 : y0); g.lineTo(-60, s > 0 ? y0 : y1); g.closePath(); g.fillStyle = p.pele; g.fill(); g.beginPath(); g.moveTo(-36, lerp(s > 0 ? y0 : y1, s > 0 ? y1 : y0, .2)); g.lineTo(36, lerp(s > 0 ? y0 : y1, s > 0 ? y1 : y0, .8)); traco(g, PRETO, 11); };
