@@ -120,7 +120,7 @@ IDADE.forEach(([b, e, f], i) => plano(tI[i], ({u, t}) => { vazio(.95); { const m
 // "pai também": o retrato
 const tR2 = [tPt, T('também') - .04, T('também') + .36], tCh = fim('velho', 5) + .30, tCv = ini('filha', 12) - .05;
 tR2.forEach((q, i) => plano(q, ({u, t}) => { cena(ret); luzes(ret.c, [1.1, 1.0, 1.0, 1.0]); g1(paiNovo[i], S({x: 0, z: -.58, y: .24, esc: 1.06, cz: [3, 0, -3][i], ...A('solto')}, vivo(t, 2, .4)), ['feliz', 'sorrindo', {base: 'triste', boca: 'sorriso'}][i]); camera([.0, 2.28, 5.5 - (t - tPt) * .25], [0, 2.06, 0], 38, {raio: 4}); clarao(.35 * Math.exp(-u * 12), [1, .95, .85]); selo(['2017', '2021', '2026'][i], u + .1, {y: 290, tam: 130, gira: 0, c: '#8a4f26'}); F.visual({vinheta: .34}); }, [[0, 'camera', i ? .3 : .45]]));
-plano(tCh, ({u, t}) => { vazio(.82); g1(filha, S({x: 0, z: 0, ry: -8, cx: 6 - 10 * suave(.35, .7, u), ...A('solto')}, vivo(t, 1, .4)), u > .42 ? {base: 'choro', olho: undefined} : {base: 'emocionado', gota: 1}); camera([-.10, 2.12, 2.9 - u * .25], [0, 2.02, 0], 36, {raio: 3}); F.visual({vinheta: .4}); }, [[0, 'relogio:0.7', .35], [.42, 'fungada', .4]]);
+plano(tCh, ({u, t}) => { vazio(.82); g1(filha, S({x: 0, z: 0, ry: -8, cx: 6 - 10 * suave(.35, .7, u), ...A('solto')}, vivo(t, 1, .4)), u > .42 ? 'choro' : {base: 'emocionado', gota: 1}); camera([-.10, 2.12, 2.9 - u * .25], [0, 2.02, 0], 36, {raio: 3}); F.visual({vinheta: .4}); }, [[0, 'relogio:0.7', .35], [.42, 'fungada', .4]]);
 
 // ---------- a estrada ----------
 const tCv2 = T('peguei o velhinho') - .04, tCv3 = T('e peguei a') - .04, tCv4 = T('estrada') + .06, tTr = ini('filha', 13) - .05, tLz = T('e a luz') - .04;

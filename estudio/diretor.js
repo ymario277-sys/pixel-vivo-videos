@@ -30,7 +30,7 @@ export async function filme(nome, o = {}) {
   F.usa = o => { o.visible = true; usados.add(o); return o; }; // efeito já preso no cenário: aparece só neste quadro
   F.obj = (o, p = [0, 0, 0], rr = [0, 0, 0], s = 1, pai = C) => { const x = o.raiz || o; entra(x, pai); x.position.set(...p); x.rotation.set(rr[0] * G, rr[1] * G, rr[2] * G, 'YXZ'); typeof s === 'number' ? x.scale.setScalar(Math.max(s, 1e-4)) : x.scale.set(...s); return o; };
   F.ator = (b, pose, rosto = 'neutro', x = {}) => {
-    entra(b.raiz, C); b.pose(pose); const e = typeof rosto === 'string' ? {...EXPR[rosto]} : rosto.base ? {...EXPR[rosto.base], ...rosto} : {...rosto}; if (!e.olho) throw Error('expressão? ' + rosto);
+    entra(b.raiz, C); b.pose(pose); const e = typeof rosto === 'string' ? {...EXPR[rosto]} : rosto.base ? {...EXPR[rosto.base], ...Object.fromEntries(Object.entries(rosto).filter(x => x[1] !== undefined))} : {...rosto}; if (!e.olho) throw Error('expressão? ' + rosto);
     e.pisca ??= x.semPisca ? 0 : pisca(tt, b.n || 1); const q = x.fala ?? b.quem; if (q && !x.calado) { const f = bocaFala(porQuem[q] || [], tt); if (f && (!x.de || tt >= x.de) && (!x.ate || tt <= x.ate)) { const v = F.volume(tt); e.fala = v < .10 ? 'M' : f.fala; e.forca = clamp(.45 + v * .65, 0, 1.1); } }
     b.rosto(e, tt); for (const n in b.ac || {}) if (b.ac[n]?.isObject3D) b.ac[n].visible = !(x.sem || []).includes(n); if (b.ac?.escuros) { const k = x.oculos ?? 0; b.ac.escuros.position.y = .04 + k * .30; b.ac.escuros.rotation.x = -k * .5; if (x.semOculos) b.ac.escuros.visible = false; } return b;
   };
