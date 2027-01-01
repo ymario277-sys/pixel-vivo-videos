@@ -275,6 +275,25 @@ def marola(k): d = 1.7; t = T(d); e = np.minimum(1, t / .10) * np.exp(-np.maximu
 def tirolesa(k): d = 2.4; t = T(d); f = varre(150, 470, d, .7, .015, 9); x = filtro(np.tanh(2.2 * np.sin(f) + .8 * np.sin(2.02 * f)), 'band', (300, 4200)) * (.72 + .28 * np.sin(2 * np.pi * 26 * t)); return corpo(junta((x, 0, .34), (faixa_(d, 500, 3400, 1.5, 211), 0, .7)), .06, .25)
 @s_
 def correria(k): r = np.random.default_rng(220 + k); return junta(*[(ke(['footstep_concrete', 'footstep_wood', 'footstep_carpet'][i % 3], int(r.integers(5)), 5, r.uniform(-3, 4)), r.uniform(0, 1.25), r.uniform(.4, .95), r.uniform(-.8, .8)) for i in range(38)])
+# ----- cozinha, sono e gosma -----
+@s_
+def ronco(k): # puxa o ar tremendo e solta assobiando
+    d = 1.35; t = T(d); a = np.where(t < .72, np.sin(np.pi * np.clip(t / .72, 0, 1)) ** .7, 0); f = varre(34 + 3 * (k % 3), 47 + 3 * (k % 3), d, 1, .06, 5); x = filtro((np.sign(np.sin(f)) * .5 + .5 * np.sin(2 * f)) * (1 + .5 * ru(d, 301 + k)), 'band', (90, 900)) * a * 1.5
+    w = np.where(t > .84, np.sin(np.pi * np.clip((t - .84) / .46, 0, 1)), 0); return eco(corpo(x + (np.sin(varre(1150, 760, d, 1, .02, 7)) * .14 + filtro(ru(d, 311), 'band', (700, 3000)) * .22) * w, .02, .05), .35, .10, 3000)
+@s_
+def torneira(k): d = 2.6; t = T(d); m = 1 + .25 * np.sin(2 * np.pi * 7.3 * t) * np.sin(2 * np.pi * 1.9 * t); return corpo(junta((np.stack([(filtro(ru(d, 321 + i), 'band', (900, 5200)) * .8 + filtro(ru(d, 325 + i), 'band', (220, 700)) * .5) * m for i in (0, 1)], 1).astype(np.float32), 0, 1), (bolha(1), .2, .16), (bolha(2), 1.2, .14)), .08, .25)
+@s_
+def esfrega(k): d = .13; return junta(*[(filtro(ru(d, 331 + i + k), 'band', (1400 if i % 2 else 2100, 7000)) * np.sin(np.pi * T(d) / d) ** 1.3, i * .125, .8, (i % 2 - .5) * .4) for i in range(6)])
+@s_
+def gosma(k): d = .34; t = T(d); return junta((filtro(ru(.12, 341 + k), 'low', 1200) * np.exp(-T(.12) * 30), 0, .9), (np.sin(varre(150, 520 + 60 * (k % 3), d, 1.6, .05, 18)) * .5 * np.sin(np.pi * t / d), .03, .8), (corpo(np.sin(varre(300, 950, .07, 1)), .004, .03), .20, .5, .3), (corpo(np.sin(varre(420, 1300, .06, 1)), .004, .03), .28, .4, -.3))
+@s_
+def pintinho(k): return junta(*[(corpo(np.sin(varre(3100 + 150 * (i % 2), 4300, .07, .6, .02, 40)) * .5, .006, .03), i * .15, 1, .2) for i in range(3)])
+@s_
+def panelaco(k): return junta(*[(ke('impactMetal_heavy', i + k, 5, 3 + i % 2), i * .19, 1, (i % 2 - .5) * .4) for i in range(4)])
+@s_
+def sinao(k): return eco(junta((ke('impactBell_heavy', 1, 5, -9), 0, 1), (sino(233, 4.0, .6, .9), 0, 1), (sino(116.5, 4.0, .5, .7), 0, 1), (sino(349, 3.0, .28, 1.5), .01, 1)), 2.6, .38, 4200) # o BLÉM do meio-dia
+NIVEL.update({'torneira': .45, 'esfrega': .5, 'gosma': .75, 'pintinho': .4, 'ronco': .8, 'panelaco': .6, 'sinao': 1.0})
+@functools.lru_cache(600)
 def som(nome, k=0):
     """'nome' | 'nome:2.5' (só esses segundos, repetindo se faltar, com saída suave) | 'arq:voz/coro.wav' (arquivo de .trabalho)"""
     b, _, d = nome.partition(':')

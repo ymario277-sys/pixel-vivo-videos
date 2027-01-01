@@ -34,7 +34,7 @@ export const pisca = (t, n = 0) => { const c = 2.6 + (n % 5) * .37, k = ((t + n 
 
 // ---------- fala ----------
 const LETRA = {a: 'A', á: 'A', à: 'A', â: 'A', ã: 'A', e: 'E', é: 'E', ê: 'E', i: 'I', í: 'I', y: 'I', o: 'O', ó: 'O', ô: 'O', õ: 'O', u: 'U', ú: 'U', w: 'U', m: 'M', b: 'M', p: 'M', f: 'F', v: 'F'};
-const NUM = {2027: 'dois mil e vinte e sete', 2026: 'dois mil e vinte e seis', 2020: 'dois mil e vinte', 31: 'trinta e um', 52: 'cinquenta e duas', 10: 'dez'};
+const NUM = {2027: 'dois mil e vinte e sete', 2026: 'dois mil e vinte e seis', 2020: 'dois mil e vinte', 31: 'trinta e um', 52: 'cinquenta e duas', 10: 'dez', 1: 'primeiro', 5: 'cinco', 1159: 'onzecinquentaenove'};
 // palavras: [[texto, início, fim], ...]; devolve a forma da boca no instante t (ou null se em silêncio)
 export function bocaFala(P, t) {
   for (const [w, a, b] of P) { if (t < a - .03 || t > b + .05) continue; const s = (NUM[w.replace(/\D/g, '')] || w).toLowerCase().replace(/[^a-záàâãéêíóôõúç]/g, ''), L = []; for (const c of s) { const v = LETRA[c] || 'S'; if (v !== 'S' || !L.length || L.at(-1) !== 'S') L.push(v); } if (!L.length) return null; const k = clamp((t - a) / Math.max(.06, b - a)) * L.length, i = Math.min(L.length - 1, Math.floor(k)); return {fala: L[i], forca: .72 + .28 * Math.sin(clamp(k - i) * Math.PI)}; }
