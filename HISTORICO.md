@@ -17,6 +17,7 @@
 - Muita curtida e **quase nenhum compartilhamento**: a legenda precisa dar um motivo para mandar a alguém ("manda para quem tem cachorro com medo de fogos"), além da pergunta.
 - **O que mais segura até agora: gente + família + regra absurda nos 2 primeiros segundos, com emoção no fim** (Barrado em 2027, O prato a mais, A última ligação do ano). Nesses, uns 2 em cada 10 pulam no começo, e o vídeo cresce em poucas horas.
 - **Travaram: bicho narrando (Pudim) e comédia pura em loja (Só uma olhadinha).** Mais de 3 em cada 10 pularam no começo. Passou de 30% de pulos, a rede para de entregar: reveja o gancho antes de repetir o formato.
+- **Melhor começo até agora: A regra do dia 1º.** Menos de 2 em cada 10 pularam, quase todo mundo ficou mais da metade do vídeo, virou o mais visto do canal em poucas horas e teve o primeiro compartilhamento. O que ele tinha de diferente: a regra fala **com quem está assistindo, naquele momento** ("o que VOCÊ está fazendo agora gruda o ano inteiro"), combina com a hora em que o vídeo sai e tem contagem regressiva na tela. Repetir essa ideia (não a história) sempre que der.
 - No TikTok, conta nova: poucas visualizações, mas quem vê fica mais tempo a cada vídeo.
 
 ## Ideias na gaveta (só usar se combinarem com a trend do dia)
