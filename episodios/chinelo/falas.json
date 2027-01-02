@@ -1,0 +1,340 @@
+{
+ "titulo": "O chinelo que atravessa a tela",
+ "vozes": {
+  "vo": {
+   "arq": "voz/chinelo_vo.wav",
+   "livre": {
+    "voz": "F5",
+    "vel": 1.06,
+    "tom": -1.5,
+    "diz": {
+     "coxinha": "cochinha"
+    }
+   },
+   "texto": "Ei, você! Larga esse celular e vem almoçar! E essa coxinha aí? Jogou o quê?! Tem eu. Faz um pedido. Você ia embora sem me tirar pra dançar! E você aí? Já seguiu?!"
+  },
+  "narr": {
+   "arq": "voz/chinelo_narr.wav",
+   "livre": {
+    "voz": "M1",
+    "vel": 1.14,
+    "tom": 1,
+    "diz": {
+     "Reage": "Reáge"
+    }
+   },
+   "texto": "Cuidado! O chinelo da minha vó atravessa a tela. E ontem saiu um homem do celular dela. Tudo começou no Natal, quando ela ganhou um celular. Nasceu a Vó Reage! O chinelo vai, acerta, e nunca volta de mão vazia. Mas é um pé só. O outro ela jogou num baile, em 1977. Esse nunca voltou. Aí, ontem de noite, apareceu um vídeo com zero visualizações. Minha vó levantou o chinelo. E abaixou. Era o outro pé. A Cinderela perdeu o sapatinho. Minha vó arremessou. E viveram felizes para sempre. Eles, né? Porque agora ela tem dois."
+  },
+  "dieta": {
+   "arq": "voz/chinelo_dieta.wav",
+   "livre": {
+    "voz": "M3",
+    "vel": 1.14,
+    "tom": 1
+   },
+   "texto": "Primeiro dia de dieta!"
+  },
+  "moca": {
+   "arq": "voz/chinelo_moca.wav",
+   "livre": {
+    "voz": "F4",
+    "vel": 1.12,
+    "tom": 1
+   },
+   "texto": "Sobrou ceia? Joguei tudo fora!"
+  },
+  "velho": {
+   "arq": "voz/chinelo_velho.wav",
+   "livre": {
+    "voz": "M5",
+    "vel": 1.0,
+    "tom": -1
+   },
+   "texto": "Oi. Hoje eu faço setenta e cinco anos. Fiz até um bolo. Mas acho que não tem ninguém aí. É o mesmo tem cinquenta anos: achar a dona disso aqui. Por que você jogou em mim? Ainda dá tempo?"
+  }
+ },
+ "linha": [
+  [
+   "vo",
+   "Ei, você ... vem almoçar",
+   {
+    "vel": 1.1,
+    "pausa": 0.14,
+    "depois": 0.5
+   }
+  ],
+  [
+   "narr",
+   "Cuidado",
+   {
+    "vel": 1.08,
+    "depois": 0.08
+   }
+  ],
+  [
+   "narr",
+   "O chinelo da ... a tela",
+   {
+    "vel": 1.08,
+    "depois": 0.3
+   }
+  ],
+  [
+   "narr",
+   "E ontem saiu ... celular dela",
+   {
+    "vel": 1.06,
+    "depois": 0.5
+   }
+  ],
+  [
+   "narr",
+   "Tudo começou ... um celular",
+   {
+    "vel": 1.12,
+    "depois": 0.14
+   }
+  ],
+  [
+   "narr",
+   "Nasceu a Vó Reage",
+   {
+    "vel": 1.04,
+    "depois": 0.55
+   }
+  ],
+  [
+   "dieta",
+   {
+    "depois": 0.16
+   }
+  ],
+  [
+   "vo",
+   "E essa coxinha aí",
+   {
+    "vel": 1.08,
+    "depois": 0.95
+   }
+  ],
+  [
+   "moca",
+   {
+    "vel": 1.06,
+    "pausa": 0.14,
+    "depois": 0.14
+   }
+  ],
+  [
+   "vo",
+   "Jogou o quê",
+   {
+    "vel": 1.08,
+    "depois": 1.15
+   }
+  ],
+  [
+   "narr",
+   "O chinelo vai ... mão vazia",
+   {
+    "vel": 1.12,
+    "depois": 0.28
+   }
+  ],
+  [
+   "narr",
+   "Mas é um pé só",
+   {
+    "vel": 1.08,
+    "depois": 0.16
+   }
+  ],
+  [
+   "narr",
+   "O outro ela ... em 1977",
+   {
+    "vel": 1.1,
+    "depois": 0.2
+   }
+  ],
+  [
+   "narr",
+   "Esse nunca voltou",
+   {
+    "vel": 1.05,
+    "depois": 0.6
+   }
+  ],
+  [
+   "narr",
+   "Aí, ontem ... zero visualizações",
+   {
+    "vel": 1.06,
+    "depois": 0.55
+   }
+  ],
+  [
+   "velho",
+   "Oi",
+   {
+    "depois": 0.3
+   }
+  ],
+  [
+   "velho",
+   "Hoje eu ... cinco anos",
+   {
+    "vel": 1.06,
+    "depois": 0.25
+   }
+  ],
+  [
+   "velho",
+   "Fiz até um bolo",
+   {
+    "vel": 1.04,
+    "depois": 0.4
+   }
+  ],
+  [
+   "velho",
+   "Mas acho ... ninguém aí",
+   {
+    "vel": 1.0,
+    "depois": 0.7
+   }
+  ],
+  [
+   "narr",
+   "Minha vó levantou o chinelo",
+   {
+    "vel": 1.04,
+    "depois": 0.6
+   }
+  ],
+  [
+   "narr",
+   "E abaixou",
+   {
+    "vel": 1.0,
+    "depois": 0.75
+   }
+  ],
+  [
+   "vo",
+   "Tem eu",
+   {
+    "vel": 1.0,
+    "depois": 1.45
+   }
+  ],
+  [
+   "vo",
+   "Faz um pedido",
+   {
+    "vel": 1.04,
+    "depois": 0.75
+   }
+  ],
+  [
+   "velho",
+   "É o mesmo ... disso aqui",
+   {
+    "vel": 1.06,
+    "pausa": 0.3,
+    "depois": 0.75
+   }
+  ],
+  [
+   "narr",
+   "Era o outro pé",
+   {
+    "vel": 1.0,
+    "depois": 1.25
+   }
+  ],
+  [
+   "velho",
+   "Por que ... em mim",
+   {
+    "vel": 1.04,
+    "depois": 0.3
+   }
+  ],
+  [
+   "vo",
+   "Você ia ... pra dançar",
+   {
+    "vel": 1.08,
+    "depois": 0.95
+   }
+  ],
+  [
+   "velho",
+   "Ainda dá tempo",
+   {
+    "vel": 1.0,
+    "depois": 1.9
+   }
+  ],
+  [
+   "narr",
+   "A Cinderela ... sapatinho",
+   {
+    "vel": 1.08,
+    "depois": 0.22
+   }
+  ],
+  [
+   "narr",
+   "Minha vó arremessou",
+   {
+    "vel": 1.06,
+    "depois": 1.05
+   }
+  ],
+  [
+   "narr",
+   "E viveram ... para sempre",
+   {
+    "vel": 1.08,
+    "depois": 0.35
+   }
+  ],
+  [
+   "narr",
+   "Eles, né",
+   {
+    "vel": 1.08,
+    "depois": 0.3
+   }
+  ],
+  [
+   "narr",
+   "Porque agora ela tem dois",
+   {
+    "vel": 1.06,
+    "depois": 0.5
+   }
+  ],
+  [
+   "vo",
+   "E você aí",
+   {
+    "vel": 1.1,
+    "depois": 0.1
+   }
+  ],
+  [
+   "vo",
+   "Já seguiu",
+   {
+    "vel": 1.08,
+    "depois": 0.1
+   }
+  ]
+ ],
+ "pausa": 0.18,
+ "entre": 0.1,
+ "cauda": 1.25
+}
